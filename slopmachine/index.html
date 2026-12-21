@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slop Machine | Can you write like AI?</title><meta name="description" content="A human writing game. Can you score 100 points on Open Pangram’s EditLens without using AI?"><meta name="theme-color" content="#84c6ff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='21'%3E🤖%3C/text%3E%3C/svg%3E"></head><body>
+<div id="slop-zone"><style>
+#slop-zone *{box-sizing:border-box}
+#slop-zone{--ink:#21213e;--purple:#544191;--cream:#fffdf4;--lilac:#e8e2ff;--mono:"SFMono-Regular","Cascadia Mono","Liberation Mono","Courier New",monospace;--body:"Trebuchet MS",Avenir,"Avenir Next",system-ui,sans-serif;color:var(--ink);font:100% var(--body);color-scheme:light}
+#slop-zone{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;width:100%;margin:0;background:#a6dcff;min-width:0}
+#slop-zone #world{position:absolute;width:100%;height:100%;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(#8dcaff,#c6edff 62%,#dff6ff)}
+#slop-zone canvas,#slop-zone svg{image-rendering:pixelated;display:block}
+#slop-zone button,#slop-zone input,#slop-zone textarea,#slop-zone a{color:inherit;font:inherit}
+#slop-zone button,#slop-zone a{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#slop-zone button{padding:0;border:0;background:none}
+#slop-zone button:focus-visible,#slop-zone a:focus-visible,#slop-zone summary:focus-visible,#slop-zone input:focus-visible{outline:3px solid #7541de;outline-offset:4px}
+#slop-zone [hidden]{display:none!important}
+#slop-zone .sprite{display:inline-block;vertical-align:middle;flex:none;width:1.4rem;height:1.4rem}
+#slop-zone .sprite svg{width:100%;height:100%}
+#slop-zone .key{--face:#fffdf5;--edge:#cecbe0;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:var(--face);border:3px solid var(--ink);box-shadow:0 3px 0 var(--ink),inset 0 -4px 0 var(--edge),inset 0 3px 0 #fff9;border-radius:10px;padding:0 16px 3px;min-height:45px;font-weight:800;line-height:1.05;font-size:1rem;letter-spacing:-.025em;text-decoration:none;transition:transform .09s,filter .09s;user-select:none}
+#slop-zone .key:hover{filter:brightness(1.035) saturate(1.16);transform:translateY(-1px)}
+#slop-zone .key:active{transform:translateY(3px);box-shadow:inset 0 -3px 0 var(--edge)}
+#slop-zone .key.square{width:46px;padding:0 0 3px}
+#slop-zone .key.major{--face:#6af1ac;--edge:#31c38b;font-size:1.125rem;min-height:54px;padding:0 22px 3px;letter-spacing:-.02em}
+#slop-zone .key.major .sprite{width:1.5rem;height:1.5rem}
+#slop-zone .key.minor{min-height:39px;gap:8px;font-size:.938rem;border-width:2px;box-shadow:0 2px 0 var(--ink),inset 0 -3px 0 var(--edge);border-radius:8px;padding:0 12px 2px}
+#slop-zone .key.minor:active{transform:translateY(2px);box-shadow:inset 0 -2px 0 var(--edge)}
+#slop-zone .key:disabled{cursor:wait;filter:grayscale(.5);transform:none}
+#slop-zone #slop-app{padding:0 4% 78px;position:relative}
+#slop-zone .hud{max-width:1270px;margin:0 auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#slop-zone .hud>div{display:flex;gap:14px}
+#slop-zone #bestBtn{gap:10px}
+#slop-zone #bestBtn .sprite{width:26px;height:26px}
+#slop-zone #bestScore{font:900 1.05rem var(--mono);color:#5742a6;margin-left:-2px}
+#slop-zone #soundBtn .sprite{width:24px;height:24px}
+#slop-zone main{width:min(100%,808px);margin:18px auto 0}
+#slop-zone .logo{display:block;position:relative;margin:0 auto;width:min(100%,624px)}
+#slop-zone #logotype{width:100%;height:auto}
+#slop-zone .tag{text-align:center;font-size:clamp(1rem,2vw,1.21rem);font-weight:700;margin:12px auto 0;line-height:1.4;letter-spacing:-.022em;color:#222345;text-wrap:balance}
+#slop-zone .tag strong{font-weight:900}
+#slop-zone .station{position:relative;margin:54px auto 0;isolation:isolate}
+#slop-zone #mascot{position:absolute;right:4%;bottom:calc(100% - 17px);width:112px;z-index:3;pointer-events:none}
+#slop-zone #mascot canvas{height:auto;width:100%;transform-origin:center bottom}
+#slop-zone #mascot.bounce canvas{animation:pop .44s steps(5)}
+@keyframes pop{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+#slop-zone .frame{border:4px solid var(--ink);border-radius:17px;background:var(--cream);box-shadow:0 5px 0 var(--ink),0 11px 0 #38436d35,inset 0 -5px #dbd7de;overflow:hidden}
+#slop-zone .prompt{background:#e4dfff;padding:21px 30px 25px;box-shadow:inset 0 5px #f7f4ff;border-bottom:3px solid var(--ink)}
+#slop-zone .row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#slop-zone .eyebrow{display:flex;align-items:center;gap:10px;font:900 .96rem var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--purple)}
+#slop-zone .eyebrow .sprite{width:24px;height:24px}
+#slop-zone #promptText{margin:12px 0 0;font-size:clamp(1.15rem,2.5vw,1.375rem);font-weight:700;line-height:1.4;letter-spacing:-.022em;text-wrap:pretty}
+#slop-zone #promptText.flash{animation:appear .2s steps(4)}
+@keyframes appear{from{opacity:.3;transform:translateX(6px)}to{opacity:1;transform:none}}
+#slop-zone .editor{position:relative;margin:0 10px}
+#slop-zone textarea{display:block;resize:none;outline:0;border:none;background:transparent;width:100%;height:190px;padding:25px 20px;font:1.1rem/1.68 var(--mono);caret-color:#5936da;scrollbar-width:thin;scrollbar-color:#aba6bb transparent}
+#slop-zone textarea::placeholder{color:#77748b;opacity:1}
+#slop-zone textarea:focus-visible{box-shadow:inset 3px 0 0 #9a8bea55}
+#slop-zone .toolbar{display:flex;align-items:center;gap:20px;margin:0 29px;padding:20px 0 26px;background:repeating-linear-gradient(90deg,#cfccda 0 7px,transparent 7px 13px) top left/100% 2px no-repeat}
+#slop-zone .progress{display:flex;flex-direction:column;gap:7px;margin-right:auto;flex-shrink:0}
+#slop-zone #wordLabel{font:bold .98rem var(--mono);color:#625f76;letter-spacing:-.025em}
+#slop-zone #wordLabel b{color:var(--ink)}
+#slop-zone #wordLabel.ready{color:#147952}
+#slop-zone .meter{background:#ebe9ee;border:2px solid var(--ink);width:145px;height:13px;border-radius:3px;overflow:hidden;position:relative}
+#slop-zone #fill{height:100%;width:0;background:#a288ff;box-shadow:inset 0 2px #fffa;transition:width .12s}
+#slop-zone #fill.ready{background:#4ed699}
+#slop-zone .meter:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 2px),var(--ink) calc(10% - 2px) 10%);right:-2px}
+#slop-zone #bingoBtn{display:flex;align-items:center;justify-content:center;gap:7px;font-size:1rem;font-weight:700;min-height:44px;color:#51457c;letter-spacing:-.03em}
+#slop-zone #bingoBtn:hover span.txt{text-decoration:underline;text-underline-offset:4px}
+#slop-zone #bingoBtn .num{font:800 .875rem var(--mono);margin-left:1px}
+#slop-zone #bingoBtn.all{color:#107046}
+#slop-zone #notice{position:absolute;bottom:calc(100% - 3px);max-width:100%;left:50%;transform:translateX(-50%);z-index:6;background:#2a2646;color:#fffdf5;border:2px solid var(--ink);border-radius:8px;box-shadow:0 3px #17162b;padding:11px 18px;text-align:center;white-space:nowrap;font-weight:700}
+#slop-zone #notice:empty{display:none}
+#slop-zone #notice:not(:empty){animation:notice .18s ease-out}
+@keyframes notice{from{opacity:.2;transform:translate(-50%,6px)}}
+#slop-zone dialog{color:inherit;border:0;padding:0;background:none;max-width:min(94vw,500px);width:100%;max-height:94dvh;overflow:visible;margin:auto}
+#slop-zone dialog::backdrop{background:#1c234d75;backdrop-filter:blur(3px)}
+
+#slop-zone .modal{max-height:92dvh;overflow:auto;padding:26px 28px 30px}
+#slop-zone dialog[open] .modal{animation:show .2s steps(5)}
+@keyframes show{from{transform:translateY(8px);opacity:.6}}
+#slop-zone .modal header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#slop-zone h2{margin:0;font-size:1.55rem;letter-spacing:-.045em;line-height:1.15}
+#slop-zone .close{font-size:1.45rem;font-weight:bold;line-height:1;min-width:35px;min-height:35px;border-radius:6px}
+#slop-zone .close:hover{background:#e8e3f9}
+#slop-zone .modal p,#slop-zone .modal li{line-height:1.5;letter-spacing:-.012em}
+#slop-zone .modal p{margin:16px 0}
+#slop-zone .modal ol{padding-left:25px}
+#slop-zone .modal li{padding-left:3px;margin:0 0 13px}
+#slop-zone .modal li::marker{color:#6245bb;font-family:var(--mono);font-weight:bold}
+#slop-zone .modal .note{font-size:.9rem;color:#534f67}
+#slop-zone .modal .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:22px}
+#slop-zone .modal .actions>.key{flex:1;white-space:nowrap;min-height:48px;font-size:1.02rem;padding-left:12px;padding-right:12px}
+#slop-zone .modal .wide{width:100%;margin-top:6px}
+#slop-zone #report,#slop-zone .history-record{background:#ece7ff;border:2px solid var(--ink);border-radius:10px;padding:18px;margin-top:16px}
+#slop-zone #report{text-align:center}
+#slop-zone #resultNumber{font:900 clamp(2.8rem,9vw,4.2rem)/1.2 var(--mono);letter-spacing:-.075em;color:#5638ac}
+#slop-zone #report.win{background:#c6f7d2}
+#slop-zone #report.win #resultNumber{color:#167249}
+#slop-zone #report p{margin:4px 0}
+#slop-zone #resultLine{font-weight:800;font-size:1.14rem}
+#slop-zone .history-record{padding:13px 15px;background:#f2eeff}
+#slop-zone .history-record .row{font-weight:800}
+#slop-zone .history-record .note{margin:6px 0 0}
+#slop-zone .history-record summary{cursor:pointer}
+#slop-zone .history-record details{margin-top:10px}
+#slop-zone .history-record details p,#slop-zone .history-record blockquote{margin:9px 0 0;font-size:.945rem}
+#slop-zone .history-record blockquote{white-space:pre-wrap;overflow-wrap:anywhere;padding:9px 0;border-top:1px solid #ccc4ea}
+#slop-zone .link{color:#544195;text-decoration:underline;text-underline-offset:3px;font-weight:bold}
+#slop-zone #bingoList{display:grid;gap:9px}
+#slop-zone .tell{display:flex;align-items:center;gap:14px;border:2px solid #d0cbdd;background:#f9f7ff;border-radius:8px;padding:12px}
+#slop-zone .tell>i{width:23px;height:23px;border:2px solid var(--ink);background:white;display:grid;place-items:center;flex:none;border-radius:4px;font:900 1.1rem/1 var(--mono);font-style:normal}
+#slop-zone .tell.found{background:#d6ffda;border-color:#39886c}
+#slop-zone .tell.found>i{background:#61e8a0}
+#slop-zone .tell small{font-size:.89rem;line-height:1.4;color:#544f69;display:block;margin-top:2px}
+#slop-zone #copyResultStatus{text-align:center;margin-bottom:0}
+#slop-zone #copyResultStatus:empty{display:none}
+#slop-zone #confetti{pointer-events:none;inset:0;position:absolute;overflow:visible}
+#slop-zone #confetti i{position:absolute;left:50%;top:36%;width:10px;height:10px;background:var(--color);animation:fall 1.5s steps(25) forwards}
+@keyframes fall{0%{transform:translate(0,0)}45%{opacity:1;transform:translate(var(--x),var(--y)) rotate(240deg)}100%{opacity:0;transform:translate(var(--x),35vh) rotate(480deg)}}
+@media(max-width:880px){
+ #slop-zone main{margin-top:32px}#slop-zone .logo{width:min(90%,555px)}#slop-zone .station{margin-top:58px}#slop-zone #mascot{width:91px;right:3%;bottom:calc(100% - 14px)}#slop-zone .tag{max-width:78%}
+ #slop-zone .toolbar{gap:15px}#slop-zone .toolbar .key.major{padding-inline:17px}
+}
+@media(max-width:680px){
+ #slop-zone #slop-app{padding-inline:4vw;padding-bottom:90px}#slop-zone .hud{padding-top:18px}#slop-zone .hud>div{gap:10px}
+ #slop-zone .hud .key{font-size:.875rem;gap:6px;border-width:2px;min-height:39px;padding-inline:10px;border-radius:8px}#slop-zone .hud .key.square{width:40px;padding:0 0 3px}
+ #slop-zone #bestBtn .sprite,#slop-zone #soundBtn .sprite,#slop-zone .hud .sprite{width:20px;height:20px}#slop-zone #bestScore{font-size:.875rem;margin-left:0}
+ #slop-zone main{margin-top:30px}#slop-zone .logo{width:100%}#slop-zone .tag{font-size:1.03rem;margin-top:12px;max-width:90%;line-height:1.35}
+ #slop-zone .station{margin-top:59px}#slop-zone #mascot{width:83px;right:5%;bottom:calc(100% - 13px)}#slop-zone .frame{border-width:3px;border-radius:13px}
+ #slop-zone .prompt{padding:18px}#slop-zone .eyebrow{font-size:.86rem;gap:7px;letter-spacing:.05em}
+ #slop-zone .key.minor{font-size:.875rem;min-height:36px;padding-inline:10px;gap:6px}
+ #slop-zone #promptText{font-size:1.115rem;margin-top:13px;line-height:1.4}
+ #slop-zone .editor{margin-inline:6px}#slop-zone textarea{height:190px;font-size:1rem;padding:17px 12px;line-height:1.55}
+ #slop-zone .toolbar{display:grid;grid-template-columns:1fr auto;margin:0 18px;gap:12px 6px;padding:12px 0 20px}
+ #slop-zone #wordLabel{font-size:.89rem}#slop-zone .progress{gap:5px}#slop-zone .meter{width:115px;height:11px}
+ #slop-zone #checkBtn{grid-column:1/-1;width:100%;min-height:48px;font-size:1.08rem}
+ #slop-zone #bingoBtn{font-size:.91rem;gap:5px}#slop-zone #bingoBtn .num{font-size:.81rem}
+ #slop-zone #notice{white-space:normal;width:max-content;font-size:.9rem}
+ #slop-zone .modal{padding:20px 18px 25px}#slop-zone .modal h2{font-size:1.37rem}
+ #slop-zone .modal .actions{gap:10px}#slop-zone .modal .actions>.key{padding-inline:8px;font-size:.95rem}
+}
+@media(max-width:375px){#slop-zone .hud .key{padding-inline:7px}#slop-zone #helpBtn .sprite{display:none}#slop-zone .prompt{padding-inline:13px}#slop-zone #promptText{font-size:1.05rem}#slop-zone .toolbar{margin-inline:13px}#slop-zone #bingoBtn .sprite{display:none}#slop-zone .eyebrow .sprite{display:none}}
+@media(prefers-reduced-motion:reduce){#slop-zone *,#slop-zone *:before,#slop-zone *:after{animation:none!important;transition:none!important}#slop-zone #confetti{display:none}}
+
+#slop-zone .hud{padding-top:22px}#slop-zone main{margin-top:18px}#slop-zone .logo{width:min(94%,480px)}#slop-zone .tag{margin-top:9px}#slop-zone .station{margin-top:53px}#slop-zone #mascot{width:91px;bottom:calc(100% - 14px)}#slop-zone .prompt{padding:17px 23px 20px}#slop-zone .toolbar{margin:0 23px;padding:17px 0 21px}#slop-zone #promptText{font-size:1.18rem}#slop-zone .sprite{display:inline-flex;justify-content:center;align-items:center}#slop-zone .key{white-space:nowrap}#slop-zone .modal .actions{flex-wrap:wrap}#slop-zone .modal .actions button{min-width:max-content}#slop-zone .modal .row{flex-wrap:wrap}#slop-zone #checkBtn{min-height:49px}#slop-zone .key.minor{min-height:42px}#slop-zone button,#slop-zone a{cursor:pointer}#slop-zone dialog:not([open]){display:none}#slop-zone .modal .note{line-height:1.35}#slop-zone .editor textarea{padding-left:13px;padding-right:13px}#slop-zone .hud .key{min-height:43px}#slop-zone #world{max-width:none;max-height:none}#slop-zone #draft{box-shadow:none;color:var(--ink)}#slop-zone #draft:focus-visible{box-shadow:inset 3px 0 #856ead60}
+@media(max-width:680px){#slop-zone .prompt{padding:16px}#slop-zone .tag{font-size:1rem}#slop-zone #promptText{font-size:1.08rem}#slop-zone .toolbar{margin:0 15px;padding:10px 0 18px}#slop-zone #slop-app{padding:0 3.6% 70px}#slop-zone #mascot{width:78px;bottom:calc(100% - 12px)}#slop-zone .hud{padding-top:16px}#slop-zone .logo{margin-top:24px}#slop-zone .station{margin-top:54px}#slop-zone .meter{width:102px}#slop-zone #draft{height:177px}}@media(max-width:390px){#slop-zone .eyebrow .sprite,#slop-zone #helpBtn .sprite,#slop-zone #bingoBtn .sprite{display:none}#slop-zone .eyebrow{font-size:.79rem}#slop-zone .key.minor{gap:5px;font-size:.83rem;padding-inline:7px}#slop-zone .hud .key{gap:4px;padding-inline:7px}#slop-zone .hud>div{gap:7px}#slop-zone #bestBtn{font-size:.79rem}#slop-zone .toolbar{gap:9px 4px}#slop-zone #wordLabel{font-size:.825rem}#slop-zone .modal{padding:14px}#slop-zone .prompt{padding:14px 12px}}@media(max-width:315px){#slop-zone #bestBtn .sprite,#slop-zone #newBtn .sprite{display:none}#slop-zone .eyebrow{letter-spacing:0}#slop-zone #helpBtn{font-size:.8rem}#slop-zone #bingoBtn{font-size:.81rem}}@media(prefers-color-scheme:dark){#slop-zone .tag{color:#fffdf9;text-shadow:0 2px #352e65}#slop-zone .frame{--cream:#24243d;--ink:#15162f;color:#f8f5ff;box-shadow:0 5px 0 #1a1631,0 11px 0 #1a163135,inset 0 -5px #413e63}#slop-zone .key{color:#21213e}#slop-zone .prompt{background:#39365f;box-shadow:inset 0 4px #4c4775}#slop-zone .eyebrow,#slop-zone .modal .note,#slop-zone .modal .link,#slop-zone #bingoBtn{color:#dfdbff}#slop-zone #wordLabel,#slop-zone #wordLabel b,#slop-zone #draft{color:#fffbf1}#slop-zone #draft::placeholder{color:#bbb7cf}#slop-zone .modal .tell,#slop-zone .modal #report,#slop-zone .modal .history-record,#slop-zone .modal #report .note,#slop-zone .modal .history-record .note{color:#292240}#slop-zone .close:hover{background:#514a7a}#slop-zone .modal li::marker{color:#c9bafd}}
+#slop-zone .sprite svg{max-width:100%;max-height:100%}#slop-zone .key{text-decoration:none}#slop-zone dialog{color:var(--ink);white-space:normal}#slop-zone .modal p,#slop-zone .prompt p{padding:0}#slop-zone .modal ol{list-style:decimal}#slop-zone .modal header{position:static}#slop-zone .modal .key{opacity:1}#slop-zone b,#slop-zone strong{font-weight:800}
+html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{border-radius:0;min-height:100svh}
+#slop-zone .hud{max-width:1230px;padding-top:clamp(20px,3.8vh,44px)}
+#slop-zone #world{position:absolute;inset:0}
+@media(min-width:920px){
+#slop-zone #slop-app{padding-bottom:100px}
+#slop-zone main{margin:clamp(0px,calc(10vh - 78px),72px) auto 0}
+#slop-zone .logo{width:min(88%,610px)}
+#slop-zone .tag{font-size:1.21rem;margin-top:10px}
+#slop-zone .station{margin-top:clamp(46px,6.4vh,70px)}
+#slop-zone .prompt{padding:21px 30px 25px}
+#slop-zone #promptText{font-size:1.34rem}
+#slop-zone #draft{height:clamp(192px,28vh,326px);padding:25px 20px}
+#slop-zone .toolbar{margin:0 29px;padding:20px 0 26px}
+#slop-zone #mascot{width:110px;bottom:calc(100% - 17px)}
+#slop-zone #checkBtn{min-height:54px}
+}
+@media(min-width:1060px) and (max-height:820px){
+#slop-zone main{margin-top:-23px}
+#slop-zone .logo{width:548px}
+#slop-zone .prompt{padding-block:16px 20px}
+#slop-zone #draft{height:clamp(168px,27vh,222px)}
+}
+@media (min-width:681px) and (max-width:919px){
+#slop-zone #draft{height:clamp(192px,27vh,286px)}
+}
+@media(max-width:680px){#slop-zone #draft{height:clamp(175px,26svh,260px)}}
+#slop-zone #scoringInfo{text-align:center;font-size:.84rem;font-weight:500;line-height:1.45;margin:0 18px 17px;color:inherit;text-wrap:balance}
+#slop-zone #scoringInfo a{color:inherit;text-underline-offset:2px}
+#slop-zone #modelStatus{font-size:1rem;line-height:1.4;color:inherit;font-weight:700}
+#slop-zone #model[data-waiting] #modelStatus:before{content:"";display:inline-block;vertical-align:-.12em;border:3px solid #9286bf;border-top-color:currentColor;border-radius:50%;width:.88em;height:.88em;margin-right:.6em;animation:roll .9s linear infinite}
+@keyframes roll{to{transform:rotate(360deg)}}
+#slop-zone #modelStatus:empty{display:none}
+#slop-zone #onDevice{margin:20px 0 15px}
+#slop-zone #onDevice summary{cursor:pointer;line-height:1.45;font-weight:600}
+#slop-zone #model a,#slop-zone .attribution a{color:inherit}
+#slop-zone .attribution{font-size:.84rem;line-height:1.4}
+#slop-zone #model .note{margin-bottom:0}
+#slop-zone #bestScore{letter-spacing:-.07em}
+#slop-zone #resultNumber{font-size:clamp(2.3rem,9vw,3.65rem)}
+@media(max-width:400px){#slop-zone #bestBtn .sprite{display:none}#slop-zone .hud{gap:5px}#slop-zone #bestScore{font-size:.85rem}}
+</style>
+<canvas id="world" aria-hidden="true"></canvas>
+<div id="slop-app">
+  <header class="hud">
+    <button class="key" id="bestBtn" title="View past rounds" aria-label="Best score and round history"><span class="sprite" data-art="trophy"></span>Best <span id="bestScore">--/100</span></button>
+    <div>
+      <button class="key square" id="soundBtn" aria-label="Sound" aria-pressed="false" title="Turn sound on"><span class="sprite" data-art="mute"></span></button>
+      <button class="key" id="helpBtn"><span class="sprite" data-art="help"></span>How to play</button>
+    </div>
+  </header>
+  <main>
+    <h1 class="logo" aria-label="Slop Machine"><canvas id="logotype" width="336" height="52" aria-hidden="true"></canvas></h1>
+    <p class="tag">Can you score <strong>100/100</strong> on EditLens without using AI?</p>
+    <div class="station">
+      <div id="mascot" aria-hidden="true"><canvas id="robot" width="48" height="37"></canvas></div>
+      <div id="notice" role="status"></div>
+      <div class="frame">
+        <section class="prompt">
+          <div class="row">
+            <div class="eyebrow"><span class="sprite" data-art="scroll"></span>Your prompt</div>
+            <button class="key minor" id="newBtn"><span class="sprite" data-art="dice"></span>New prompt</button>
+          </div>
+          <p id="promptText" aria-live="polite"></p>
+        </section>
+        <div class="editor">
+          <textarea id="draft" maxlength="7000" autocomplete="off" autocapitalize="sentences" spellcheck="false" autocorrect="off" placeholder="Type your response here…" aria-label="Your response" aria-describedby="promptText wordLabel" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+        </div>
+        <div class="toolbar">
+          <div class="progress">
+            <div id="wordLabel"><b>0</b> / 50 words</div>
+            <div class="meter" aria-hidden="true"><div id="fill"></div></div>
+          </div>
+          <button id="bingoBtn" title="Spot five AI clichés for a bonus"><span class="sprite" data-art="star"></span><span class="txt">Bot Bingo</span><span class="num" id="bingoCount">0/5</span></button>
+          <button class="key major" id="checkBtn" aria-describedby="scoringInfo"><span class="sprite" data-art="lens"></span>Check score</button>
+        </div>
+        <p id="scoringInfo">Check score sends your response to <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/multimodalart/EditLens">EditLens on Hugging Face</a>. Leave out private details.</p>
+      </div>
+    </div>
+  </main>
+</div>
+<dialog id="popup" aria-labelledby="modalTitle">
+  <div class="modal frame">
+    <header><h2 id="modalTitle"></h2><button class="close" aria-label="Close" id="closeBtn">✕</button></header>
+    <div id="panels">
+      <section id="help">
+        <ol>
+          <li>Write at least <b>50 words</b> for the prompt. Type it yourself. No AI or autocomplete.</li>
+          <li>Try to sound as artificial as possible. <b>Bot Bingo</b> tracks five optional clichés while you write.</li>
+          <li id="howCheck">Hit <b>Check score</b>. Open Pangram’s EditLens scores your response on Hugging Face and shows the result here.</li>
+          <li>Get <b>1.00</b> on EditLens for 100 points. A score of 0.72 earns 72 points. Revise your draft to try again.</li>
+        </ol>
+        <p class="note">Only the first 512 tokens count.</p>
+        <p class="attribution"><a href="https://huggingface.co/pangram/editlens_roberta-large" target="_blank" rel="noopener noreferrer">Open Pangram · EditLens RoBERTa-large</a> by Pangram, Katherine Thai, Bradley Emi, Elyas Masrour and Mohit Iyyer. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Independent, noncommercial game.</p><button class="key major wide" data-back>Got it</button>
+      </section>
+      <section id="bingo">
+        <p>Collect all five in one response. This bonus game is scored here and doesn’t affect your EditLens score.</p>
+        <div id="bingoList"></div>
+        <button class="key major wide" style="margin-top:20px" data-back>Back to writing</button>
+      </section>
+      <section id="history">
+        <p class="note">Your last 30 rounds on this device.</p>
+        <div id="records"></div>
+        <div class="actions"><button id="clearBtn" class="link">Clear history</button><button class="key" data-back>Back to writing</button></div>
+      </section>
+      <section id="clear">
+        <p>This clears all your saved rounds and your best score on this device. Your current draft will stay.</p>
+        <div class="actions"><button class="key" id="cancelClear">Cancel</button><button class="key major" id="confirmClear">Clear history</button></div>
+      </section>
+      <section id="shuffle">
+        <p>Your current draft will be replaced. Completed rounds stay in your history.</p>
+        <div class="actions"><button class="key" data-back>Keep writing</button><button class="key major" id="shuffleYes">New prompt</button></div>
+      </section>
+            <section id="model">
+        <p role="status" aria-live="polite" id="modelStatus"></p>
+        <button hidden class="link" id="stopModel">Cancel</button>
+        <button hidden class="key major wide" id="sendModel">Try again</button>
+        <details id="onDevice" hidden>
+          <summary>Try on-device scoring instead</summary>
+          <p class="note">Download a <a class="link" href="https://huggingface.co/benreeve/editlens-roberta-large-onnx-int8" rel="noopener noreferrer" target="_blank">358 MB version by benreeve</a> from Hugging Face. This compressed model can give different scores. Your browser may cache it.</p>
+          <button class="key wide" id="localModel">Score on device</button>
+        </details>
+      </section>
+      <section id="result">
+        <div id="report">
+          <div id="resultNumber"></div>
+          <strong>EditLens points</strong>
+          <p id="source" class="note"></p>
+        </div>
+        <p id="resultLine"></p>
+        <p id="stats" class="note"></p>
+        <button class="key wide" id="shareBtn"><span class="sprite" data-art="copy"></span>Copy result</button>
+        <p id="copyResultStatus" class="note" role="status"></p>
+        <div class="actions"><button class="key" data-back>Revise</button><button class="key major" id="nextBtn">Next prompt</button></div>
+      </section>
+    </div>
+  </div>
+  <div id="confetti" aria-hidden="true"></div>
+</dialog>
+</div><script>(function(){
+
+"use strict";
+const $=id=>document.getElementById(id);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const ink="#21213e",dusk="#50467d";
+function brush(c){
+ return (x,y,w,h,col)=>{c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))};
+}
+function sparkle(p,x,y,k,color,mid){
+ p(x-k,y,k*2+1,1,color);p(x,y-k,1,k*2+1,color);
+ if(k>2)p(x-1,y-1,3,3,color);
+ if(k>4){p(x-2,y-1,5,3,color);p(x-1,y-2,3,5,color)}
+ if(mid){p(x-1,y,3,1,mid);p(x,y-1,1,3,mid)}
+}
+function titleArt(){
+ const c=$("logotype").getContext("2d"),p=brush(c);
+ const glyphs={
+ S:["0111110","1111111","1100011","1100000","1111110","0111111","0000011","1100011","1111111","0111110"],
+ L:["110000","110000","110000","110000","110000","110000","110000","110000","111111","111111"],
+ O:["0111110","1111111","1100011","1100011","1100011","1100011","1100011","1100011","1111111","0111110"],
+ P:["1111110","1111111","1100011","1100011","1100011","1111111","1111110","1100000","1100000","1100000"],
+ M:["110000011","111000111","111101111","111111111","110111011","110010011","110000011","110000011","110000011","110000011"],
+ A:["0011100","0111110","1110111","1100011","1100011","1111111","1111111","1100011","1100011","1100011"],
+ C:["0111110","1111111","1100011","1100000","1100000","1100000","1100000","1100011","1111111","0111110"],
+ H:["1100011","1100011","1100011","1100011","1111111","1111111","1100011","1100011","1100011","1100011"],
+ I:["1111","1111","0110","0110","0110","0110","0110","0110","1111","1111"],
+ N:["1100011","1110011","1110011","1111011","1111011","1101111","1101111","1100111","1100111","1100011"],
+ E:["111111","111111","110000","110000","111110","111110","110000","110000","111111","111111"]};
+ const letters=[..."SLOP MACHINE"];
+ const adv=l=>l===" "?10:glyphs[l][0].length*3+4;
+ let x=Math.round((336-letters.reduce((a,b)=>a+adv(b),0)+4)/2),pixels=[];
+ for(const l of letters){
+  if(l!==" ")glyphs[l].forEach((line,j)=>[...line].forEach((a,i)=>{
+   if(a==="1")pixels.push([x+i*3,7+3*j,j,glyphs[l][j-1]?.[i]!=="1",glyphs[l][j+1]?.[i]!=="1",line[i-1]!=="1"]);
+  }));
+  x+=adv(l);
+ }
+ for(const [x,y] of pixels)p(x-2,y+5,8,9,"#44598d70");
+ for(const [x,y] of pixels){p(x-2,y-2,7,12,ink);p(x-1,y+1,7,10,ink)}
+ for(const [x,y] of pixels)p(x,y+5,4,3,"#98512f");
+ for(const [x,y] of pixels)p(x,y+3,3,4,"#f27a39");
+ for(const [x,y,i,top,btm,left] of pixels){
+  p(x,y,3,3,i<2?"#ffed85":i<5?"#ffdc59":i<8?"#ffcb3f":"#ffbc34");
+  if(top)p(x,y,3,1,"#fffce5");if(left)p(x,y,1,3,"#fff197");
+  if(btm)p(x,y+2,3,1,"#ff9a32");
+ }
+ for(const [x,y,k] of [[14,15,6],[322,30,7],[328,8,3],[6,32,3],[21,40,2]]){
+  sparkle(p,x,y,k,ink);sparkle(p,x,y,k-1,"#fffdea","#fff");
+ }
+}
+function robotArt(style){
+ const c=$("robot").getContext("2d"),p=brush(c);
+ c.clearRect(0,0,48,37);
+ function box(x,y,w,h,col,r=1){
+  p(x+r,y,w-r*2,h,col);p(x,y+r,w,h-2*r,col);
+  if(r>1)p(x+1,y+1,w-2,h-2,col);
+ }
+ p(23,4,3,7,ink);p(24,5,1,5,"#e4dffc");
+ box(21,0,7,7,ink,2);box(22,1,5,5,"#fa648a");p(23,1,3,2,"#ff9d92");p(23,2,1,1,"white");
+ box(19,8,11,4,ink);p(20,9,9,2,"#a69cdd");
+ for(const x of [2,38]){box(x,16,8,13,ink,2);box(x+1,17,6,11,"#8680cc");p(x+1,19,6,5,"#bbb2fd");p(x+1,19,1,4,"#fff")}
+ box(6,10,36,23,ink,3);box(7,11,34,21,"#988ed5",3);
+ box(7,11,33,19,"#d1caff",3);box(8,11,31,15,"#f2edff",3);
+ p(10,11,27,2,"white");p(8,14,2,7,"#fff");
+ box(10,14,28,15,ink,3);box(11,15,26,13,"#39385d",2);box(11,16,26,12,"#242746",2);
+ p(13,16,4,1,"#545981");p(13,17,2,1,"#545981");
+ const glow="#6df5ee";
+ for(const x of [16,28]){
+  if(style==="blink")p(x,21,4,1,glow);
+  else if(style==="happy"){p(x,20,4,1,glow);p(x+1,19,2,1,glow);p(x,21,1,1,glow);p(x+3,21,1,1,glow)}
+  else{box(x,18,4,5,glow);p(x+1,18,2,2,"white")}
+  p(x===16?13:31,23,4,1,"#f89fbd");
+ }
+ p(21,23,1,2,glow);p(26,23,1,2,glow);p(22,25,4,1,glow);
+ for(const x of [7,31]){
+  box(x,29,11,8,ink,2);box(x+1,30,9,6,"#9589d3",2);box(x+1,30,9,4,"#f4edff");p(x+3,30,5,1,"#fff");
+  for(const dx of [3,7])p(x+dx,32,1,4,"#716cb1");
+ }
+}
+const icons={trophy:["trophy","🏆"],help:["circle-help","?"],mute:["volume-x","🔇"],sound:["volume-2","🔊"],scroll:["scroll-text","📜"],dice:["dices","⚄"],star:["star","⭐"],lens:["search","🔍"],copy:["copy","▣"]};
+function paintIcon(el,name){const [ic,fallback]=icons[name];el.setAttribute("aria-hidden","true");el.style.color=name==="star"||name==="trophy"?"#995e02":"inherit";if(window.lucide && typeof window.lucide.createIcons==="function"){const i=document.createElement("i");i.setAttribute("data-lucide",ic);el.replaceChildren(i);try{window.lucide.createIcons()}catch{el.textContent=fallback}}else el.textContent=fallback}
+document.querySelectorAll("[data-art]").forEach(s=>paintIcon(s,s.dataset.art));
+titleArt();robotArt();
+
+function cheer(){
+ if(reduced)return;
+ robotArt("happy");const m=$("mascot");m.classList.remove("bounce");void m.offsetWidth;m.classList.add("bounce");
+ setTimeout(()=>robotArt(),900);
+}
+
+function landscape(){
+ const cvs=$("world"),scale=innerWidth<600?2:innerWidth<1080?2.5:3;
+ const W=cvs.width=Math.round(cvs.clientWidth/scale),H=cvs.height=Math.round(cvs.clientHeight/scale);
+ const c=cvs.getContext("2d"),p=brush(c),dark=matchMedia("(prefers-color-scheme:dark)").matches;
+ let s=173;
+ function rand(){s=s*16807%2147483647;return s/2147483647}
+ const sky=c.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,dark?"#342f6d":"#84c6ff");sky.addColorStop(.54,dark?"#6e71b5":"#bce6ff");sky.addColorStop(1,dark?"#dfadce":"#f3fff9");p(0,0,W,H,sky);
+ function cloud(x,y,size){
+  const a=(i,j,w,h,col)=>p(x+i*size,y+j*size,Math.ceil(w*size),Math.ceil(h*size),col);
+  const low=dark?"#726fb0":"#bddcff",mid=dark?"#8582c5":"#e1efff",hi=dark?"#a1a3dd":"#fffefa";
+  const shells=[[4,1,54,2],[0,-3,62,5],[3,-6,54,5],[7,-9,47,6],[11,-11,17,6],[18,-14,20,8],[21,-18,16,6],[24,-20,10,6],[32,-16,8,4],[36,-13,9,6],[43,-10,5,5],[49,-8,4,5]];
+  for(const [j,col] of [[2,low],[1,mid],[0,hi]])for(const [l,t,w,h] of shells)a(l,t+j,w,h,col);
+  a(0,0,62,2,mid);a(4,2,54,1,low);a(7,-2,14,3,mid);a(9,-4,5,3,mid);a(28,-2,24,3,mid);a(41,-5,11,5,mid);a(44,-7,5,5,mid);a(50,-4,5,4,mid);
+  a(65,1,6,1,hi);a(-8,1,5,1,hi);
+ }
+ for(let n=0;n<Math.min(W/12,54);n++){
+   let x=rand()*W,y=rand()*H*.68;
+   if(n%4===0)sparkle(p,Math.floor(x),Math.floor(y),n%8?2:3,"#ffffffd8");
+   else p(x,y,1,1,"#ffffffad");
+ }
+ const f=Math.min(W/360,1.3);
+ cloud(-6,H*.265,1.32*f);cloud(W*.77,H*.185,.84*f);cloud(W-46*f,H*.38,1.13*f);
+ cloud(W*.145,H*.44,.68*f);cloud(-25*f,H*.55,1.28*f);cloud(W*.79,H*.615,1.43*f);
+ cloud(W*.078,H*.68,1.8*f);cloud(W*.27,H*.6,1.65*f);
+ const level=(x,m)=>H*(.73+.08*m)+8*Math.sin(x*.036+1.4*m)+6*Math.cos(x*.077-m)+5*Math.sin(x*.011);
+ for(let j=0;j<2;j++){
+  for(let x=0;x<W;x+=2){
+   let y=level(x,j);
+   p(x,y,2,H-y+2,j===0?"#8fc5e2":"#6bbacf");
+   p(x,y,2,2,j===0?"#afe0f1":"#83d2e0");
+   if(rand()>.66)p(x,y+3,2,rand()*10,j?"#7ecddd":"#a6d5ec");
+  }
+ }
+ function tree(x,y,h,back){
+  const shadow=back?"#419698":"#227471",body=back?"#57b39d":"#319982",top=back?"#70ccb0":"#60cc8c";
+  p(x-1,y-h/2,3,h/2+2,shadow);
+  for(let layer=0;layer<3;layer++){
+   const span=Math.floor(h*(.21-layer*.037)),base=y-h*(.14+layer*.22);
+   for(let u=0;u<=span;u++){
+    const ht=(span-u)*2+1;
+    p(x-u,base-ht,2*u+1,3,shadow);p(x-u,base-ht,Math.max(1,u*1.45),2,body);
+    p(x-u,base-ht,Math.max(1,u*.58),2,top);
+   }
+  }
+ }
+ for(let x=0;x<W;x+=3){
+  const y=level(x,1)+8;
+  if(rand()>.28)tree(x,y,7+Math.floor(rand()*17),true);
+  p(x,y,3,H-y+10,"#419698");
+ }
+ const ground=x=>H-.076*H-6*Math.sin(x*.032+1)-3*Math.cos(x*.048)-Math.max(0,.13-Math.min(x,W-x)/W)*112;
+ for(let k=0;k<2;k++){
+  for(let n=0;n<8;n++){
+   const x=k?W-1-n*14:n*14;
+   tree(x,ground(x)+3,Math.round(18+rand()*28+Math.max(20-4*n,0)),false);
+  }
+ }
+ for(let x=0;x<W;x+=2){
+  const y=ground(x);
+  p(x,y,2,H-y+2,"#43b87d");p(x,y,2,Math.round(7+5*rand()),"#78d86e");p(x,y,2,3,"#acec75");
+  if(rand()>.5)p(x,y-2,1,4,"#8cdc64");
+  if(rand()>.75)p(x,y+11,2,2,"#279874");
+ }
+ function flower(x,y,col){
+  p(x,y,1,7,"#297d62");p(x-2,y+4,2,1,"#297d62");p(x+1,y+3,2,1,"#297d62");
+  p(x-2,y-1,5,3,col);p(x-1,y-2,3,5,col);p(x-1,y-1,2,2,"#ffb830");
+ }
+ for(let i=0;i<W*.33;i++){
+  const x=rand()*W,y=ground(x)+rand()*(H-ground(x));
+  if(i%5===0)flower(x,y-1,["#fffce9","#ff99b3","#ffe45d"][i%3]);
+  else{p(x,y,2,1,"#a1ea7c");p(x+2,y-1,2,1,"#a1ea7c")}
+ }
+ if(dark)p(0,H*.63,W,H*.38,"#211d6335");
+}
+landscape();
+let resizeTimer;
+window.addEventListener("resize",()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(landscape,90)});
+
+const prompts=[
+ ["LinkedIn post","Write a LinkedIn post congratulating your replacement, an AI trained on six years of your Slack messages."],
+ ["Wedding toast","Give a wedding toast for your best friend and the man you helped her break up with six times. Work in the word “consistent.”"],
+ ["Public apology","Your library emailed every patron a list of the books they checked out this year. It was one list. Write the apology."],
+ ["Performance review","Your biggest accomplishment this year was moving a weekly meeting to every other week. Quantify the impact in your self-review."],
+ ["Zoning appeal","Explain why your 600-acre data center qualifies as a family farm. You grow one tomato using waste heat."],
+ ["Customer support","Respond to a customer who wants to cancel a free trial. Your product is a service that cancels free trials."],
+ ["Recipe blog","Write the introduction to a recipe for ice cubes. Trace your relationship with cold water back at least three generations."],
+ ["Faculty email","Clarify your AI policy after a student spotted “Here’s a firmer version” at the top of your syllabus."],
+ ["Museum label","Write the wall text for a folding chair in the contemporary wing. It was put there by a guard who would like it back."],
+ ["Benefits update","Tell staff you’re replacing their one paid day of bereavement leave with unlimited access to a grief webinar."],
+ ["Founder’s note","Your startup delivers one hard-boiled egg to your desk at an unpredictable time. Announce a $42 million seed round."],
+ ["Advice column","A reader suspects her husband is the anonymous donor who saved the local playhouse. They’re trying to buy a house. Advise her."],
+ ["Mayoral remarks","Give a speech unveiling the new name for Main Street. It’s Main Street, presented by Visa."],
+ ["Airbnb review","Review an Airbnb where the host stayed with you all weekend. You’d understood “I’m always here if you need me” differently."],
+ ["Podcast pitch","You just completed a six-hour silent retreat. Pitch a 12-part podcast about what you learned."],
+ ["Holiday letter","Catch friends and family up on your two adult children using only information available on their LinkedIn profiles."]
+];
+const tells=[
+ ["The deep dive","Use “delve,” “unpack” or “dive into.”",/\b(?:delv(?:e[ds]?|ing)|unpack(?:s|ed|ing)?|div(?:e[sd]?|ing) into)\b/i],
+ ["The dramatic pause","Use an em dash or two hyphens in a row.",/\u2014|--/],
+ ["The grand opening","Use “in today’s,” “in a world” or “in an era.”",/\bin\s+(today['’]s|a world|an era)\b/i],
+ ["The big reveal","Pair “not only” with “but” or “not just” with “it’s.”",/\bnot\s+(?:only|just)\b[\s\S]{1,160}?\b(?:but|it['’]s|it is)\b/i],
+ ["Corporate poetry","Use “tapestry,” “landscape,” “journey” or “testament.”",/\b(?:tapestr(?:y|ies)|landscapes?|journeys?|testaments?)\b/i]
+];
+function countWords(body){return (body.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}]*(?:[-'’][\p{L}\p{N}\p{M}]+)*/gu)||[]).length}
+function checkBingo(body){return tells.map(([, ,pattern])=>pattern.test(body))}
+// EditLens reports editing intensity, not the proportion of words written by AI.
+// Use the two decimal places displayed by the reference Space.
+const modelId="pangram/editlens_roberta-large";
+const modelSources={space:"Hugging Face",local:"On device · INT8"};
+function parseScore(raw){
+ if(typeof raw!=="string"||raw.length>4000)return null;
+ const s=raw.trim().replace(/(\d),(\d)/g,"$1.$2").replace(/[*#]/g,"");
+ const field=s.match(/\bAI[\s-]+editing\s+score\s*:\s*(0(?:\.\d{1,2})?|1(?:\.0{1,2})?|\.\d{1,2})\s*\/\s*1(?:\.0{1,2})?(?![\d.])/i)
+   ||s.match(/^(0(?:\.\d{1,2})?|1(?:\.0{1,2})?|\.\d{1,2})(?:\s*\/\s*1(?:\.0{1,2})?)?$/);
+ return field?Math.round(Number(field[1])*100):null;
+}
+function isEditLens(r){return r?.model===modelId&&Object.hasOwn(modelSources,r.method)&&Number.isInteger(r.score)&&r.score>=0&&r.score<=100}
+function roundBest(rounds){return rounds.reduce((best,r)=>isEditLens(r)?Math.max(best??0,r.score):best,null)}
+function scoreLabel(n){return n==null?"--/100":n+"/100"}
+function resultLine(n){
+ if(n===100)return "Congratulations. You’ve automated yourself.";
+ if(n>=90)return "A trace of personality remains.";
+ if(n>=60)return "You’re one paragraph away from a keynote at Davos.";
+ if(n>0)return "Somewhere in there, you had an original thought.";
+ return "Unfortunately, you’re human.";
+}
+function pickNext(current,deck){
+ if(!deck.length){
+  deck=prompts.map((_,i)=>i).filter(i=>i!==current);
+  for(let i=deck.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]]}
+ }
+ return {prompt:deck[0],deck:deck.slice(1)};
+}
+
+const input=$("draft"),dialog=$("popup"),storageKey="slop-machine-v1";
+let state={prompt:0,deck:[],draft:"",history:[],best:null,sound:false};
+let saved=false;
+try{
+ const old=JSON.parse(localStorage.getItem(storageKey)||"null");
+ if(old&&Number.isInteger(old.prompt)&&prompts[old.prompt]&&typeof old.draft==="string"&&Array.isArray(old.deck)&&Array.isArray(old.history)){
+  state={prompt:old.prompt,deck:old.deck.filter(i=>Number.isInteger(i)&&prompts[i]),draft:old.draft.slice(0,7000),history:old.history.filter(r=>r&&Number.isInteger(r.prompt)&&prompts[r.prompt]&&Number.isFinite(r.score)&&typeof r.text==="string").slice(0,30),best:old.scorer===modelId&&Number.isInteger(old.best)&&old.best>=0&&old.best<=100?old.best:roundBest(old.history),sound:!!old.sound};
+ }
+ state.scorer=modelId;localStorage.setItem(storageKey,JSON.stringify(state));saved=true;
+}catch{}
+function save(){
+ state.draft=gate.value();
+ if(saved){try{localStorage.setItem(storageKey,JSON.stringify(state))}catch{saved=false}}
+}
+let ac=null;
+function music(notes){
+ if(!state.sound)return;
+ try{
+  ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==="suspended")ac.resume().catch(()=>{});
+  notes.forEach((hz,i)=>{
+   const t=ac.currentTime+i*.085,osc=ac.createOscillator(),gain=ac.createGain();
+   osc.type="square";osc.frequency.value=hz;gain.gain.setValueAtTime(.024,t);
+   gain.gain.exponentialRampToValueAtTime(.0001,t+.14);osc.connect(gain);gain.connect(ac.destination);osc.start(t);osc.stop(t+.16);
+  });
+ }catch{}
+}
+function soundButton(){
+ const el=$("soundBtn");
+ el.setAttribute("aria-pressed",String(state.sound));el.title=state.sound?"Mute sound":"Turn sound on";
+ paintIcon(el.querySelector(".sprite"),state.sound?"sound":"mute");
+}
+$("soundBtn").onclick=()=>{state.sound=!state.sound;soundButton();music([587,880]);save()};
+let timer;
+function notice(str){
+ clearTimeout(timer);$("notice").textContent=str;
+ timer=setTimeout(()=>$("notice").textContent="",2400);
+}
+function openPanel(panel,title){
+ $("notice").textContent="";$("modalTitle").textContent=title;
+ for(const part of $("panels").children)part.hidden=part.id!==panel;
+ if(!dialog.open){try{dialog.showModal()}catch{dialog.setAttribute("open","");}}
+ dialog.querySelector(".modal").scrollTop=0;
+ $("closeBtn").focus({preventScroll:true});
+}
+function closePanel(){stopScoring();dialog.close();$("confetti").replaceChildren()}
+function writeAgain(){closePanel();input.focus({preventScroll:true})}
+$("closeBtn").onclick=closePanel;
+dialog.onclick=e=>{if(e.target===dialog)closePanel()};
+dialog.oncancel=()=>$("confetti").replaceChildren();
+document.querySelectorAll("[data-back]").forEach(btn=>btn.onclick=writeAgain);
+$("helpBtn").onclick=()=>{
+ $("help").querySelector(".note").textContent=(saved?"This browser saves your drafts and scores.":"Reloading clears your drafts and scores.")+" Only your response is sent for scoring. EditLens estimates AI editing intensity in the first 512 tokens. Its score differs from Pangram’s percentage of AI-written words.";
+ openPanel("help","How to play");
+};
+let count=0,checks=[],lastScore=null;
+function update(announce){
+ const oldCount=count,oldChecks=checks;
+ count=countWords(input.value);checks=checkBingo(input.value);
+ const n=checks.filter(Boolean).length;
+ $("bingoCount").textContent=n+"/5";
+ $("bingoBtn").classList.toggle("all",n===5);
+ $("wordLabel").innerHTML=count<50?"<b>"+count+"</b> / 50 words":"<b>"+count+"</b> words ✓";
+ $("wordLabel").classList.toggle("ready",count>=50);
+ $("fill").style.width=Math.min(100,count*2)+"%";
+ $("fill").classList.toggle("ready",count>=50);
+ if(!announce)return;
+ const hit=checks.findIndex((x,i)=>x&&!oldChecks[i]);
+ if(n===5&&hit>=0){notice("Bot Bingo! All five clichés.");cheer();music([523,659,784,1046])}
+ else if(oldCount<50&&count>=50){notice("Ready for EditLens!");cheer();music([659,880])}
+ else if(hit>=0){notice("★ "+tells[hit][0]+" · "+n+"/5");cheer();music([784])}
+ if(input.value.length>=7000)notice("You’ve reached the 7,000-character limit.");
+ save();
+}
+function make(tag,txt,cls){
+ const el=document.createElement(tag);
+ if(txt!==undefined)el.textContent=txt;
+ if(cls)el.className=cls;
+ return el;
+}
+$("bingoBtn").onclick=()=>{
+ const list=$("bingoList");list.replaceChildren();
+ tells.forEach(([name,desc],i)=>{
+  const row=make("div",undefined,"tell"+(checks[i]?" found":"")),copy=make("div");
+  copy.append(make("b",name),make("small",desc));
+  row.append(make("i",checks[i]?"✓":""),copy);list.append(row);
+ });
+ openPanel("bingo","Bot Bingo · "+$("bingoCount").textContent);
+};
+
+function typedOnly(box,accepted,blocked){
+ const segments=typeof Intl.Segmenter==="function"?new Intl.Segmenter(undefined,{granularity:"grapheme"}):null;
+ function one(s){
+  if(!s||s.length===1)return true;
+  if(s.length>64)return false;
+  if(!segments)return Array.from(s).length===1;
+  const it=segments.segment(s)[Symbol.iterator](); it.next();return it.next().done;
+ }
+ function diff(a,b){
+  let i=0,l=a.length,r=b.length;
+  while(i<l&&i<r&&a[i]===b[i])i++;
+  while(l>i&&r>i&&a[l-1]===b[r-1]){l--;r--}
+  return b.slice(i,r);
+ }
+ let good=box.value,range=[0,0],composing=false,trail=[good],rejecting=false;
+ const selection=()=>{if(box.value===good)range=[box.selectionStart,box.selectionEnd]};
+ function reject(e){
+  if(e?.cancelable)e.preventDefault();
+  if(box.value!==good){box.value=good;box.setSelectionRange(...range)}
+  composing=false;
+  if(!rejecting){rejecting=true;blocked();setTimeout(()=>{rejecting=false},240)}
+ }
+ function commit(){
+  if(box.value===good)return selection();
+  good=box.value;selection();trail.push(good);if(trail.length>256)trail.shift();accepted();
+ }
+ const source=t=>/^insertFrom(?:Paste|Drop|Yank)|^insert(?:ReplacementText|FromAutoFill|FromDictation|Transpose)/i.test(t||"");
+ function shortcut(e){
+  return ((e.metaKey||e.ctrlKey)&&(e.key?.toLowerCase()==="v"||e.code==="KeyV"))||(e.shiftKey&&e.key==="Insert")||(e.ctrlKey&&e.key?.toLowerCase()==="y"&&!e.metaKey&&/Mac/.test(navigator.platform||""));
+ }
+ box.addEventListener("keydown",e=>{selection();if(shortcut(e))reject(e)},true);
+ for(const evt of ["paste","drop"])box.addEventListener(evt,reject,true);
+ box.addEventListener("dragover",e=>{e.preventDefault();if(e.dataTransfer)e.dataTransfer.dropEffect="none"});
+ for(const evt of ["select","keyup","pointerup","focus"])box.addEventListener(evt,selection);
+ box.addEventListener("compositionstart",()=>{selection();composing=true});
+ box.addEventListener("compositionend",()=>{
+  if(!composing)return;
+  composing=false;
+  const s=diff(good,box.value);
+  if(s.length>48||/\s\S/.test(s))reject();else commit();
+ });
+ box.addEventListener("beforeinput",e=>{
+  selection();
+  if(source(e.inputType)||e.dataTransfer)return reject(e);
+  if(composing&&(e.isComposing||e.inputType==="insertCompositionText"||e.inputType==="insertFromComposition"))return;
+  if(e.inputType?.startsWith("insert")&&typeof e.data==="string"&&!one(e.data))reject(e);
+ },true);
+ box.addEventListener("input",e=>{
+  if(source(e.inputType)||e.dataTransfer)return reject(e);
+  if(composing&&(e.isComposing||e.inputType==="insertCompositionText"||e.inputType==="insertFromComposition"))return;
+  const next=box.value;
+  if(next===good)return;
+  if(e.inputType==="historyUndo"||e.inputType==="historyRedo"){
+   if(!trail.includes(next))return reject(e);
+  }else if(!one(diff(good,next))||(!e.inputType?.startsWith("delete")&&typeof e.data==="string"&&!one(e.data)))return reject(e);
+  commit();
+ },true);
+ return {
+  value:()=>good,
+  verify:()=>{if(box.value===good&&!composing)return true;reject();return false},
+  reset:s=>{composing=false;good=box.value=s;range=[s.length,s.length];trail=[s]}
+ };
+}
+const gate=typedOnly(input,()=>update(true),()=>{notice("Give those fingers a workout.");music([220,165])});
+
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();$("checkBtn").click()}});
+function showBest(){
+ $("bestScore").textContent=scoreLabel(state.best);
+ $("bestBtn").setAttribute("aria-label","Best score "+(state.best===null?"unavailable":state.best+" points")+". View history");
+}
+function showHistory(){
+ const area=$("records");area.replaceChildren();
+ $("history").querySelector(".note").textContent=saved?"Your last 30 rounds in this browser.":"Rounds stay here until you reload or close the game.";
+ if(!state.history.length)area.append(make("p","No rounds yet. Give EditLens something to think about."));
+ $("clearBtn").hidden=!state.history.length;
+ for(const r of state.history){
+  const box=make("div",undefined,"history-record"),row=make("div",undefined,"row"),details=make("details");
+  row.append(make("span",prompts[r.prompt][0]),make("b",isEditLens(r)?scoreLabel(r.score):r.score+"% AI"));
+  details.append(make("summary","Read response"),make("p",prompts[r.prompt][1]),make("blockquote",r.text));
+  box.append(row,make("p",countWords(r.text)+" words · "+checkBingo(r.text).filter(Boolean).length+"/5 bingo · "+(isEditLens(r)?"EditLens · "+modelSources[r.method]:"Pangram · Legacy self-report"),"note"),details);
+  area.append(box);
+ }
+ openPanel("history","Score history");
+}
+$("bestBtn").onclick=showHistory;
+$("clearBtn").onclick=()=>openPanel("clear","Clear score history?");
+$("cancelClear").onclick=showHistory;
+$("confirmClear").onclick=()=>{state.history=[];state.best=null;showBest();save();showHistory()};
+function shuffle(){
+ closePanel();
+ Object.assign(state,pickNext(state.prompt,state.deck));
+ $("promptText").textContent=prompts[state.prompt][1];$("promptText").classList.remove("flash");void $("promptText").offsetWidth;$("promptText").classList.add("flash");
+ gate.reset("");update(false);save();cheer();music([523,698]);input.focus({preventScroll:true});
+}
+$("newBtn").onclick=()=>{if(input.value.trim()&&!(state.history.some(r=>r.prompt===state.prompt&&r.text===input.value.trim())))openPanel("shuffle","Switch prompts?");else shuffle()};
+$("shuffleYes").onclick=$("nextBtn").onclick=shuffle;
+function copyText(str){
+ const temp=make("textarea");temp.value=str;temp.readOnly=true;
+ temp.style.cssText="position:absolute;opacity:0;left:0;top:0;width:2px;height:2px;padding:0";
+ dialog.append(temp);temp.select();let ok=false;
+ try{ok=!!document.execCommand("copy")}catch{}
+ temp.remove();if(ok)return Promise.resolve(true);
+ try{return navigator.clipboard.writeText(str).then(()=>true,()=>false)}catch{return Promise.resolve(false)}
+}
+function check(){
+ if(!gate.verify())return;
+ if(count<50){let n=50-count;notice(n+" more word"+(n===1?"":"s")+" to go!");input.focus({preventScroll:true});music([330,261]);return}
+ const recent=state.history[0];
+ if(isEditLens(recent)&&recent.prompt===state.prompt&&recent.text===gate.value().trim()){
+  displayResult(recent,false);return
+ }
+ startGrading();
+}
+$("checkBtn").onclick=check;
+function saveRound(score,method){
+ if(!gate.verify()||count<50){closePanel();return}
+ const record={prompt:state.prompt,text:gate.value().trim(),score,method,model:modelId};
+ if(!isEditLens(record))return;
+ state.history=[record,...state.history].slice(0,30);
+ state.best=Math.max(state.best??0,score);
+ showBest();save();displayResult(record,true);
+}
+
+// Public Gradio queue. Never include the prompt, stored rounds, or a user credential.
+const spaceAPI="https://multimodalart-editlens.hf.space/gradio_api/call/analyze";
+function parseEvent(block){
+ const lines=block.split(/\r?\n/);
+ const event=lines.find(x=>x.startsWith("event:"))?.slice(6).trim();
+ if(event==="error")throw Error("The Hugging Face demo is busy or out of GPU time. Try again later or use on-device scoring.");
+ if(event!=="complete")return null;
+ const data=lines.filter(x=>x.startsWith("data:")).map(x=>x.slice(5).trim()).join("\n");
+ let arr;try{arr=JSON.parse(data)}catch{}
+ const summary=Array.isArray(arr)?arr[0]:null;
+ const points=parseScore(summary);
+ if(points===null||!/\bAI[\s-]+editing\s+score/i.test(summary))throw Error("The model returned an unfamiliar result. No points saved.");
+ return points;
+}
+async function streamResult(response,signal){
+ if(!response.body?.getReader)throw Error("Your browser can’t read the score stream. Please try again.");
+ const reader=response.body.getReader(),decoder=new TextDecoder();
+ let chunk="",size=0;
+ try{
+  while(true){
+   if(signal.aborted)throw Error("Cancelled");
+   const part=await reader.read();
+   size+=part.value?.length||0;
+   if(size>256000)throw Error("Unexpected response from the demo.");
+   chunk+=decoder.decode(part.value||new Uint8Array(),{stream:!part.done});
+   const events=chunk.split(/\r?\n\r?\n/);
+   chunk=part.done?"":events.pop();
+   for(const block of events){const n=parseEvent(block);if(n!==null)return n}
+   if(part.done)throw Error("The model disconnected before returning a score.");
+  }
+ }finally{try{await reader.cancel()}catch{}}
+}
+async function scoreSpace(body,signal,progress){
+ const options={signal,credentials:"omit",cache:"no-store",referrerPolicy:"no-referrer",redirect:"error"};
+ const request=async(url,extra={})=>{
+  const res=await fetch(url,{...options,...extra});
+  if(res.status===429)throw Error("Hugging Face has reached its free usage limit. Try again later or score on this device.");
+  if(!res.ok)throw Error("The Hugging Face demo is unavailable ("+res.status+"). Please try again.");
+  return res;
+ };
+ progress("Contacting EditLens…");
+ const post=await request(spaceAPI,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({data:[body]})});
+ const id=(await post.json()).event_id;
+ if(typeof id!=="string"||!/^[a-z0-9_-]{1,128}$/i.test(id))throw Error("The model didn’t accept this round. Your draft is safe.");
+ progress("Waiting for EditLens. This can take a minute.");
+ const res=await request(spaceAPI+"/"+id,{headers:{Accept:"text/event-stream"}});
+ return streamResult(res,signal);
+}
+// Optional community conversion of the same model. Download weights only after a click.
+function fromLogits(logits){
+ const raw=Array.from(logits||[]);
+ if(raw.length!==4||!raw.every(Number.isFinite))throw Error("Unexpected EditLens output.");
+ const max=Math.max(...raw),p=raw.map(n=>Math.exp(n-max));
+ const expected=p.reduce((a,n,i)=>a+i*n,0)/(3*p.reduce((a,n)=>a+n,0));
+ return Math.round(100*expected);
+}
+let localModel=null;
+async function scoreLocal(body,signal,progress){
+ if(!localModel){
+  progress("Starting the local model…");
+  const lib=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1/dist/transformers.min.js");
+  if(signal.aborted)return;
+  lib.env.allowLocalModels=false;
+  lib.env.useBrowserCache=typeof caches!=="undefined";
+  lib.env.backends.onnx.wasm.numThreads=1;
+  const repo="benreeve/editlens-roberta-large-onnx-int8";
+  const opts={revision:"84ee1a3efa117808d765d3c4d17a55cb400cdda4",progress_callback:d=>{
+   if(d.status==="progress"&&d.file?.endsWith(".onnx")&&Number.isFinite(d.progress))progress("Loading model · "+Math.floor(d.progress)+"%");
+  }};
+  if(!localModel){
+   localModel=Promise.all([lib.AutoTokenizer.from_pretrained(repo,opts),lib.AutoModelForSequenceClassification.from_pretrained(repo,{...opts,dtype:"q8",device:"wasm"})]).catch(e=>{localModel=null;throw e});
+  }
+ }
+ const [tokenizer,model]=await localModel;
+ if(signal.aborted)return;
+ progress("Reading your draft on this device…");
+ const clean=body.toLowerCase().replace(/\s+/g," ").trim();
+ const tokens=tokenizer(clean,{max_length:512,truncation:true,padding:false});
+ const out=await model(tokens);
+ return fromLogits(out.logits?.data);
+}
+let pending=null;
+function stopScoring(){
+ if(pending){pending.abort();pending=null}
+ $("model").removeAttribute("data-waiting");
+ $("sendModel").hidden=$("onDevice").hidden=true;
+ $("onDevice").open=false;
+ $("stopModel").hidden=true;
+ $("modelStatus").textContent="";
+}
+function scoringError(message){
+ stopScoring();$("modalTitle").textContent="Couldn’t get a score";
+ $("modelStatus").textContent=message;
+ $("sendModel").hidden=$("onDevice").hidden=false;
+}
+async function askModel(method){
+ if(pending||!gate.verify()||count<50)return;
+ const current=gate.value().trim(),id=state.prompt,controller=new AbortController();
+ pending=controller;
+ const progress=msg=>{if(pending===controller)$("modelStatus").textContent=msg};
+ $("model").setAttribute("data-waiting","");
+ $("modalTitle").textContent="Scoring with EditLens";
+ $("sendModel").hidden=$("onDevice").hidden=true;
+ $("stopModel").hidden=false;
+ let timeout=setTimeout(()=>{
+  if(pending===controller){
+   scoringError("The model timed out. Your draft is safe. Try again in a minute.");
+  }
+ },method==="space"?100000:480000);
+ try{
+  const points=await (method==="space"?scoreSpace:scoreLocal)(current,controller.signal,progress);
+  if(pending!==controller||controller.signal.aborted||!dialog.open)return;
+  if(id!==state.prompt||!gate.verify()||gate.value().trim()!==current){stopScoring();closePanel();return}
+  stopScoring();saveRound(points,method);
+ }catch(err){
+  if(pending!==controller)return;
+  scoringError(method==="local"?"The local model couldn’t load. Try again with Hugging Face.":err?.message?.startsWith("The ")||err?.message?.startsWith("Hugging Face")?err.message:"Couldn’t reach EditLens. Your draft is safe. Please try again.");
+ }finally{clearTimeout(timeout)}
+}
+$("sendModel").onclick=()=>askModel("space");
+$("localModel").onclick=()=>askModel("local");
+$("stopModel").onclick=writeAgain;
+dialog.addEventListener("close",()=>{if(!dialog.open)stopScoring()});
+
+function startGrading(){
+ stopScoring();openPanel("model","Scoring with EditLens");askModel("space");
+}
+function confetti(){
+ if(reduced)return;
+ $("confetti").replaceChildren();
+ for(let i=0;i<48;i++){
+  const particle=make("i");
+  particle.style.setProperty("--x",Math.round(Math.random()*390-195)+"px");
+  particle.style.setProperty("--y",-Math.round(50+Math.random()*200)+"px");
+  particle.style.setProperty("--color",["#fa7295","#5cd99b","#fbc63e","#9782fa"][i%4]);
+  particle.style.animationDelay=Math.random()*.18+"s";$("confetti").append(particle);
+ }
+ setTimeout(()=>$("confetti").replaceChildren(),1900);
+}
+function displayResult(r,fresh){
+ const win=r.score===100;
+ lastScore=r;
+ $("report").classList.toggle("win",win);
+ $("resultNumber").textContent=scoreLabel(r.score);
+ $("source").textContent=(r.score/100).toFixed(2)+" · "+modelSources[r.method];
+ $("resultLine").textContent=resultLine(r.score);
+ $("stats").textContent=countWords(r.text)+" words · Bot Bingo "+checkBingo(r.text).filter(Boolean).length+"/5 · Best "+scoreLabel(state.best);
+ $("copyResultStatus").textContent="";
+ openPanel("result",win?"You fooled EditLens!":"Your result");
+ if(fresh){music(win?[523,659,784,1046,784,1046]:[392,523,659]);if(win)confetti()}
+}
+$("shareBtn").onclick=async()=>{
+ const r=lastScore;
+ const msg="Slop Machine · "+prompts[r.prompt][0]+"\n"+scoreLabel(r.score)+" on Open Pangram EditLens ("+modelSources[r.method]+"). Written by me.\nBot Bingo "+checkBingo(r.text).filter(Boolean).length+"/5 · "+countWords(r.text)+" words";
+ $("copyResultStatus").textContent=(await copyText(msg))?"Copied your score without your draft.":msg;
+};
+$("promptText").textContent=prompts[state.prompt][1];
+gate.reset(state.draft);
+soundButton();showBest();update(false);
+
+if(typeof ResizeObserver!=="undefined"){const ro=new ResizeObserver(()=>{landscape()});ro.observe($("slop-zone"))}
+
+})();</script>
+</body></html>
