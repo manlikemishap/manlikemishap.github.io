@@ -167,7 +167,16 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
 #slop-zone #draft{height:clamp(192px,27vh,286px)}
 }
 @media(max-width:680px){#slop-zone #draft{height:clamp(175px,26svh,260px)}}
-#slop-zone #scoringInfo{text-align:center;font-size:.84rem;font-weight:500;line-height:1.45;margin:0 18px 17px;color:inherit;text-wrap:balance}
+#slop-zone .previewRow{display:flex;align-items:center;gap:5px 16px;justify-content:space-between;flex-wrap:wrap;margin:-3px 23px 12px}
+#slop-zone .liveLabel{display:inline-flex;gap:8px;align-items:center;min-height:32px;cursor:pointer;font-size:.96rem;font-weight:700}
+#slop-zone #liveSwitch{appearance:none;display:inline-block;width:37px;height:22px;border:2px solid #211c3e;border-radius:20px;background:#ddd9ea;cursor:pointer;margin:0;position:relative;transition:background .12s}
+#slop-zone #liveSwitch:before{content:"";position:absolute;width:14px;height:14px;top:2px;left:2px;border-radius:50%;background:#27223d;transition:transform .12s}
+#slop-zone #liveSwitch:checked{background:#71e3ac}
+#slop-zone #liveSwitch:checked:before{transform:translateX(15px)}
+#slop-zone #liveStatus{font:700 .85rem/1.35 var(--mono);margin:0;color:inherit}
+#slop-zone #liveStatus[data-ready]{background:#c7f7d8;border:2px solid #292240;border-radius:6px;padding:4px 10px;color:#22213c;font-size:1rem}
+#slop-zone #scoringInfo{font-size:.82rem;line-height:1.42;margin:0 23px 20px;color:inherit}
+@media(max-width:680px){#slop-zone .previewRow{margin:-4px 15px 9px}#slop-zone #scoringInfo{margin:0 15px 18px}}
 #slop-zone #scoringInfo a{color:inherit;text-underline-offset:2px}
 #slop-zone #modelStatus{font-size:1rem;line-height:1.4;color:inherit;font-weight:700}
 #slop-zone #model[data-waiting] #modelStatus:before{content:"";display:inline-block;vertical-align:-.12em;border:3px solid #9286bf;border-top-color:currentColor;border-radius:50%;width:.88em;height:.88em;margin-right:.6em;animation:roll .9s linear infinite}
@@ -216,9 +225,14 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
           <button id="bingoBtn" title="Spot five AI clichés for a bonus"><span class="sprite" data-art="star"></span><span class="txt">Bot Bingo</span><span class="num" id="bingoCount">0/5</span></button>
           <button class="key major" id="checkBtn" aria-describedby="scoringInfo"><span class="sprite" data-art="lens"></span>Check score</button>
         </div>
-        <p id="scoringInfo">Check score sends your response to <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/multimodalart/EditLens">EditLens on Hugging Face</a>. Leave out private details.</p>
+        <div class="previewRow">
+          <label class="liveLabel"><input id="liveSwitch" type="checkbox" role="switch" autocomplete="off" aria-describedby="scoringInfo">Live preview</label>
+          <output id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></output>
+        </div>
+        <p id="scoringInfo">Check score sends your text to <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/multimodalart/EditLens">EditLens on Hugging Face</a>. Live preview also sends unfinished drafts when you pause. Leave out private details.</p>
       </div>
     </div>
+    <div style="text-align:center;margin-top:24px"><a class="key" href="./float/" id="floatMode">Play with floating words →</a></div>
   </main>
 </div>
 <dialog id="popup" aria-labelledby="modalTitle">
@@ -230,6 +244,7 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
           <li>Write at least <b>50 words</b> for the prompt. Type it yourself. No AI or autocomplete.</li>
           <li>Try to sound as artificial as possible. <b>Bot Bingo</b> tracks five optional clichés while you write.</li>
           <li id="howCheck">Hit <b>Check score</b>. Open Pangram’s EditLens scores your response on Hugging Face and shows the result here.</li>
+          <li>Turn on <b>Live preview</b> to see a score after you pause for three seconds. It starts at 50 words and refreshes at most once every 12 seconds. Only <b>Check score</b> saves a round.</li>
           <li>Get <b>1.00</b> on EditLens for 100 points. A score of 0.72 earns 72 points. Revise your draft to try again.</li>
         </ol>
         <p class="note">Only the first 512 tokens count.</p>
@@ -573,6 +588,7 @@ function update(announce){
  $("fill").style.width=Math.min(100,count*2)+"%";
  $("fill").classList.toggle("ready",count>=50);
  if(!announce)return;
+ schedulePreview();
  const hit=checks.findIndex((x,i)=>x&&!oldChecks[i]);
  if(n===5&&hit>=0){notice("Bot Bingo! All five clichés.");cheer();music([523,659,784,1046])}
  else if(oldCount<50&&count>=50){notice("Ready for EditLens!");cheer();music([659,880])}
@@ -688,7 +704,7 @@ function shuffle(){
  closePanel();
  Object.assign(state,pickNext(state.prompt,state.deck));
  $("promptText").textContent=prompts[state.prompt][1];$("promptText").classList.remove("flash");void $("promptText").offsetWidth;$("promptText").classList.add("flash");
- gate.reset("");update(false);save();cheer();music([523,698]);input.focus({preventScroll:true});
+ resetPreview();gate.reset("");update(false);save();cheer();music([523,698]);input.focus({preventScroll:true});
 }
 $("newBtn").onclick=()=>{if(input.value.trim()&&!(state.history.some(r=>r.prompt===state.prompt&&r.text===input.value.trim())))openPanel("shuffle","Switch prompts?");else shuffle()};
 $("shuffleYes").onclick=$("nextBtn").onclick=shuffle;
@@ -700,12 +716,69 @@ function copyText(str){
  temp.remove();if(ok)return Promise.resolve(true);
  try{return navigator.clipboard.writeText(str).then(()=>true,()=>false)}catch{return Promise.resolve(false)}
 }
+// Live previews belong to one draft. They never write scores or change focus.
+if(location.protocol==="file:")$("floatMode").href="https://manlikemishap.github.io/slopmachine/float/";
+const liveSwitch=$("liveSwitch"),liveStatus=$("liveStatus");
+let previewTask=null,previewTimer=null,previewResult=null,earliestPreview=0;
+function liveText(message,ready=false){
+ liveStatus.textContent=message;
+ liveStatus.toggleAttribute("data-ready",ready);
+}
+function cancelPreview(){
+ clearTimeout(previewTimer);
+ if(previewTask){previewTask.controller.abort();previewTask=null}
+}
+function resetPreview(){
+ cancelPreview();previewResult=null;liveSwitch.checked=false;liveText("");
+}
+function schedulePreview(){
+ const text=gate.value().trim(),prompt=state.prompt;
+ clearTimeout(previewTimer);
+ if(!liveSwitch.checked){resetPreview();return}
+ if(previewTask?.text===text&&previewTask.prompt===prompt)return;
+ cancelPreview();
+ if(count<50){liveText("Starts at 50 words");return}
+ if(previewResult?.text===text&&previewResult.prompt===prompt){liveText("Preview "+scoreLabel(previewResult.score),true);return}
+ if(document.hidden){liveText("Paused");return}
+ const delay=Math.max(3000,earliestPreview-Date.now());
+ liveText(delay>3000?"Waiting to refresh…":"Waiting for a pause…");
+ previewTimer=setTimeout(async()=>{
+  if(!liveSwitch.checked||document.hidden||pending||state.prompt!==prompt||gate.value().trim()!==text||!gate.verify()||count<50)return;
+  liveText("Scoring…");
+  const controller=new AbortController(),task={text,prompt,controller};
+  previewTask=task;earliestPreview=Date.now()+12000;
+  const limit=setTimeout(()=>controller.abort(),100000);
+  try{
+   task.promise=scoreSpace(text,controller.signal,()=>{});
+   const score=await task.promise;
+   if(previewTask!==task||controller.signal.aborted||!liveSwitch.checked||state.prompt!==prompt||gate.value().trim()!==text)return;
+   previewResult={text,prompt,score};
+   liveText("Preview "+scoreLabel(score),true);
+  }catch{
+   if(previewTask===task)liveText("Preview unavailable. Try Check score.");
+  }finally{
+   clearTimeout(limit);
+   if(previewTask===task)previewTask=null;
+  }
+ },delay);
+}
+resetPreview();
+liveSwitch.onchange=schedulePreview;
+document.addEventListener("visibilitychange",()=>{
+ if(!liveSwitch.checked)return;
+ if(document.hidden){cancelPreview();liveText("Paused")}else schedulePreview();
+});
+window.addEventListener("pagehide",resetPreview);
 function check(){
  if(!gate.verify())return;
  if(count<50){let n=50-count;notice(n+" more word"+(n===1?"":"s")+" to go!");input.focus({preventScroll:true});music([330,261]);return}
+ clearTimeout(previewTimer);
  const recent=state.history[0];
  if(isEditLens(recent)&&recent.prompt===state.prompt&&recent.text===gate.value().trim()){
-  displayResult(recent,false);return
+  cancelPreview();if(liveSwitch.checked)liveText("Preview "+scoreLabel(recent.score),true);displayResult(recent,false);return
+ }
+ if(liveSwitch.checked&&previewResult?.text===gate.value().trim()&&previewResult.prompt===state.prompt){
+  saveRound(previewResult.score,"space");return;
  }
  startGrading();
 }
@@ -713,6 +786,7 @@ $("checkBtn").onclick=check;
 function saveRound(score,method){
  if(!gate.verify()||count<50){closePanel();return}
  const record={prompt:state.prompt,text:gate.value().trim(),score,method,model:modelId};
+ if(method==="space"&&liveSwitch.checked){previewResult=record;liveText("Preview "+scoreLabel(score),true)}
  if(!isEditLens(record))return;
  state.history=[record,...state.history].slice(0,30);
  state.best=Math.max(state.best??0,score);
@@ -802,7 +876,7 @@ async function scoreLocal(body,signal,progress){
 }
 let pending=null;
 function stopScoring(){
- if(pending){pending.abort();pending=null}
+ if(pending){pending.abort();pending=null;if(liveSwitch.checked)liveText("Edit to refresh")}
  $("model").removeAttribute("data-waiting");
  $("sendModel").hidden=$("onDevice").hidden=true;
  $("onDevice").open=false;
@@ -816,7 +890,10 @@ function scoringError(message){
 }
 async function askModel(method){
  if(pending||!gate.verify()||count<50)return;
- const current=gate.value().trim(),id=state.prompt,controller=new AbortController();
+ const current=gate.value().trim(),id=state.prompt;
+ const reuse=method==="space"&&previewTask?.text===current&&previewTask.prompt===id?previewTask:null;
+ if(reuse)previewTask=null;else cancelPreview();
+ const controller=reuse?reuse.controller:new AbortController();
  pending=controller;
  const progress=msg=>{if(pending===controller)$("modelStatus").textContent=msg};
  $("model").setAttribute("data-waiting","");
@@ -829,7 +906,8 @@ async function askModel(method){
   }
  },method==="space"?100000:480000);
  try{
-  const points=await (method==="space"?scoreSpace:scoreLocal)(current,controller.signal,progress);
+  if(reuse)progress("Finishing your live score…");
+  const points=await (reuse?reuse.promise:(method==="space"?scoreSpace:scoreLocal)(current,controller.signal,progress));
   if(pending!==controller||controller.signal.aborted||!dialog.open)return;
   if(id!==state.prompt||!gate.verify()||gate.value().trim()!==current){stopScoring();closePanel();return}
   stopScoring();saveRound(points,method);
