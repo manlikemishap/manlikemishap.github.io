@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slop Machine | Can you write like AI?</title><meta name="description" content="A human writing game. Can you score 100 points on Open Pangram’s EditLens without using AI?"><meta name="theme-color" content="#84c6ff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='21'%3E🤖%3C/text%3E%3C/svg%3E"></head><body>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slop Machine | Can you write like AI?</title><meta name="description" content="Sound as much like AI as you can, without using AI. Can you score 100/100 on an AI detector?"><meta name="theme-color" content="#84c6ff"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ctext y='20' font-size='21'%3E🤖%3C/text%3E%3C/svg%3E"></head><body>
 <div id="slop-zone"><style>
 #slop-zone *{box-sizing:border-box}
 #slop-zone{--ink:#21213e;--purple:#544191;--cream:#fffdf4;--lilac:#e8e2ff;--mono:"SFMono-Regular","Cascadia Mono","Liberation Mono","Courier New",monospace;--body:"Trebuchet MS",Avenir,"Avenir Next",system-ui,sans-serif;color:var(--ink);font:100% var(--body);color-scheme:light}
@@ -190,6 +190,28 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
 #slop-zone #bestScore{letter-spacing:-.07em}
 #slop-zone #resultNumber{font-size:clamp(2.3rem,9vw,3.65rem)}
 @media(max-width:400px){#slop-zone #bestBtn .sprite{display:none}#slop-zone .hud{gap:5px}#slop-zone #bestScore{font-size:.85rem}}
+#slop-zone .intro{text-align:center;margin:12px auto 0;max-width:660px}
+#slop-zone .intro .tag{max-width:none;margin:0;font-size:clamp(1.14rem,2.1vw,1.43rem);font-weight:800;line-height:1.22}
+#slop-zone .rules{font-size:1.02rem;font-weight:500;letter-spacing:-.012em;line-height:1.43;margin:7px auto 0;max-width:54ch;text-wrap:balance;color:#21213e}
+#slop-zone .rules strong{white-space:nowrap}
+#slop-zone .station{margin-top:clamp(50px,6.5vh,64px)}
+#slop-zone #mascot{width:90px;right:3%}
+#slop-zone #help .example{border-left:4px solid #8e78dd;border-radius:0 9px 9px 0;padding:12px 15px;background:#eeeaff;color:#272042;line-height:1.42}
+#slop-zone #help .example b{font-size:.83rem;letter-spacing:.05em;text-transform:uppercase}
+#slop-zone #help .example span{display:block;margin-top:4px}
+#slop-zone #help .attribution{font-size:.8rem}
+#slop-zone #help .note{margin-bottom:8px}
+#slop-zone #help .attribution a{color:inherit}
+@media(max-width:760px){#slop-zone .intro{margin:12px auto 0}#slop-zone .rules{font-size:.95rem;max-width:43ch}#slop-zone #mascot{width:76px}#slop-zone .station{margin-top:52px}}
+@media(prefers-color-scheme:dark){#slop-zone .rules{color:#fffdf9;text-shadow:0 2px #352e65}}
+#slop-zone #scorecard{width:100%;height:auto;image-rendering:auto;border:2px solid var(--ink);border-radius:12px;margin:18px auto 0}
+#slop-zone #shareBack{display:block;margin:20px auto 0}
+#slop-zone #sharing .key{font-size:1rem}
+#slop-zone #copyFallback{height:9em;border:2px solid #9586b5;padding:12px;color:inherit}
+#slop-zone .historyShare{margin-top:12px;font-size:.94rem}
+#slop-zone #shareBtn{--face:#e4dcff;--edge:#c2b2ed}
+#slop-zone #sharing .note{margin:13px 0}
+#slop-zone .intro .tag{text-wrap:balance}
 </style>
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="slop-app">
@@ -202,7 +224,10 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
   </header>
   <main>
     <h1 class="logo" aria-label="Slop Machine"><canvas id="logotype" width="336" height="52" aria-hidden="true"></canvas></h1>
-    <p class="tag">Can you score <strong>100/100</strong> on EditLens without using AI?</p>
+    <div class="intro" id="intro">
+      <p class="tag">Sound as much like AI as you can. Without using AI.</p>
+      <p class="rules">Type at least <strong>50 words</strong>, then hit <strong>Check score</strong>. If the AI detector gives you <strong>100/100</strong>, you win.</p>
+    </div>
     <div class="station">
       <div id="mascot" aria-hidden="true"><canvas id="robot" width="48" height="37"></canvas></div>
       <div id="notice" role="status"></div>
@@ -215,24 +240,23 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
           <p id="promptText" aria-live="polite"></p>
         </section>
         <div class="editor">
-          <textarea id="draft" maxlength="7000" autocomplete="off" autocapitalize="sentences" spellcheck="false" autocorrect="off" placeholder="Type your response here…" aria-label="Your response" aria-describedby="promptText wordLabel" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+          <textarea id="draft" maxlength="7000" autocomplete="off" autocapitalize="sentences" spellcheck="false" autocorrect="off" placeholder="Type your best AI impression here…" aria-label="Your response" aria-describedby="intro promptText wordLabel" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
         </div>
         <div class="toolbar">
           <div class="progress">
             <div id="wordLabel"><b>0</b> / 50 words</div>
             <div class="meter" aria-hidden="true"><div id="fill"></div></div>
           </div>
-          <button id="bingoBtn" title="Spot five AI clichés for a bonus"><span class="sprite" data-art="star"></span><span class="txt">Bot Bingo</span><span class="num" id="bingoCount">0/5</span></button>
+          <button id="bingoBtn" title="Spot five AI clichés. This doesn’t change your score."><span class="sprite" data-art="star"></span><span class="txt">Bot Bingo</span><span class="num" id="bingoCount">0/5</span></button>
           <button class="key major" id="checkBtn" aria-describedby="scoringInfo"><span class="sprite" data-art="lens"></span>Check score</button>
         </div>
         <div class="previewRow">
           <label class="liveLabel"><input id="liveSwitch" type="checkbox" role="switch" autocomplete="off" aria-describedby="scoringInfo">Live preview</label>
           <output id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></output>
         </div>
-        <p id="scoringInfo">Check score sends your text to <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/multimodalart/EditLens">EditLens on Hugging Face</a>. Live preview also sends unfinished drafts when you pause. Leave out private details.</p>
+        <p id="scoringInfo">Scoring sends your text to <a target="_blank" rel="noopener noreferrer" href="https://huggingface.co/spaces/multimodalart/EditLens">EditLens on Hugging Face</a>. Live preview scores unfinished drafts when you pause. Leave out private details.</p>
       </div>
     </div>
-    <div style="text-align:center;margin-top:24px"><a class="key" href="./float/" id="floatMode">Play with floating words →</a></div>
   </main>
 </div>
 <dialog id="popup" aria-labelledby="modalTitle">
@@ -240,18 +264,21 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
     <header><h2 id="modalTitle"></h2><button class="close" aria-label="Close" id="closeBtn">✕</button></header>
     <div id="panels">
       <section id="help">
+        <p>Your goal is to sound as much like AI as possible. You have to write every word yourself.</p>
         <ol>
-          <li>Write at least <b>50 words</b> for the prompt. Type it yourself. No AI or autocomplete.</li>
-          <li>Try to sound as artificial as possible. <b>Bot Bingo</b> tracks five optional clichés while you write.</li>
-          <li id="howCheck">Hit <b>Check score</b>. Open Pangram’s EditLens scores your response on Hugging Face and shows the result here.</li>
-          <li>Turn on <b>Live preview</b> to see a score after you pause for three seconds. It starts at 50 words and refreshes at most once every 12 seconds. Only <b>Check score</b> saves a round.</li>
-          <li>Get <b>1.00</b> on EditLens for 100 points. A score of 0.72 earns 72 points. Revise your draft to try again.</li>
+          <li><b>Pick a prompt.</b> Use the one on screen or hit <b>New prompt</b> for another.</li>
+          <li><b>Type at least 50 words.</b> Write it yourself, without AI. Sound as much like a chatbot as you can.</li>
+          <li id="howCheck"><b>Hit Check score.</b> Pangram’s EditLens scores your answer out of 100. Higher means it sounds more like AI. <b>100/100 wins.</b></li>
+          <li><b>Try again.</b> Hit <b>Revise</b> to change your answer or <b>Next prompt</b> to start a new round. Share a score from the results screen or from <b>Best</b>. Your writing stays out of the post.</li>
         </ol>
-        <p class="note">Only the first 512 tokens count.</p>
+        <p class="example"><b>For example</b><span>“We’re out of milk.”</span><span>“As we navigate this period of dairy uncertainty, it’s worth exploring what this means for the future of cereal.”</span></p>
+        <p><b>Live preview</b> is optional. After 50 words, pause for three seconds to see a draft score. It updates at most every 12 seconds. Only <b>Check score</b> saves a round.</p>
+        <p><b>Bot Bingo</b> spots five common AI clichés. It won’t change your score.</p>
+        <p class="note"></p>
         <p class="attribution"><a href="https://huggingface.co/pangram/editlens_roberta-large" target="_blank" rel="noopener noreferrer">Open Pangram · EditLens RoBERTa-large</a> by Pangram, Katherine Thai, Bradley Emi, Elyas Masrour and Mohit Iyyer. <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-SA 4.0</a>. Independent, noncommercial game.</p><button class="key major wide" data-back>Got it</button>
       </section>
       <section id="bingo">
-        <p>Collect all five in one response. This bonus game is scored here and doesn’t affect your EditLens score.</p>
+        <p>Collect all five in one response. Bot Bingo doesn’t affect your EditLens score.</p>
         <div id="bingoList"></div>
         <button class="key major wide" style="margin-top:20px" data-back>Back to writing</button>
       </section>
@@ -286,9 +313,17 @@ html,body{margin:0;width:100%;min-height:100%;background:#a6dcff}#slop-zone{bord
         </div>
         <p id="resultLine"></p>
         <p id="stats" class="note"></p>
-        <button class="key wide" id="shareBtn"><span class="sprite" data-art="copy"></span>Copy result</button>
-        <p id="copyResultStatus" class="note" role="status"></p>
+        <button class="key wide" id="shareBtn"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3m-5 5 5-5 5 5M5 12H3v9h18v-9h-2"/></svg>Share score</button>
         <div class="actions"><button class="key" data-back>Revise</button><button class="key major" id="nextBtn">Next prompt</button></div>
+      </section>
+      <section id="sharing">
+        <canvas id="scorecard" role="img" width="1200" height="750"></canvas>
+        <p class="note">Challenge a friend to the same prompt. Your answer won’t be shared.</p>
+        <button class="key major wide" id="nativeShare" hidden>Share…</button>
+        <div class="actions"><button class="key" id="copyShare">Copy score &amp; link</button><button class="key" id="saveCard">Save image</button></div>
+        <p id="copyResultStatus" class="note" role="status"></p>
+        <textarea id="copyFallback" aria-label="Score and game link to copy" hidden readonly></textarea>
+        <button class="link" id="shareBack">Back to result</button>
       </section>
     </div>
   </div>
@@ -573,7 +608,7 @@ dialog.onclick=e=>{if(e.target===dialog)closePanel()};
 dialog.oncancel=()=>$("confetti").replaceChildren();
 document.querySelectorAll("[data-back]").forEach(btn=>btn.onclick=writeAgain);
 $("helpBtn").onclick=()=>{
- $("help").querySelector(".note").textContent=(saved?"This browser saves your drafts and scores.":"Reloading clears your drafts and scores.")+" Only your response is sent for scoring. EditLens estimates AI editing intensity in the first 512 tokens. Its score differs from Pangram’s percentage of AI-written words.";
+ $("help").querySelector(".note").textContent=(saved?"This browser saves your drafts and scores.":"Reloading clears your drafts and scores.")+" Hugging Face receives the text you score, including drafts if you turn on Live preview. EditLens looks at the first 512 tokens. A 0.72 earns 72 points. That number measures how much AI editing the detector thinks it sees. It can be wrong.";
  openPanel("help","How to play");
 };
 let count=0,checks=[],lastScore=null;
@@ -591,7 +626,7 @@ function update(announce){
  schedulePreview();
  const hit=checks.findIndex((x,i)=>x&&!oldChecks[i]);
  if(n===5&&hit>=0){notice("Bot Bingo! All five clichés.");cheer();music([523,659,784,1046])}
- else if(oldCount<50&&count>=50){notice("Ready for EditLens!");cheer();music([659,880])}
+ else if(oldCount<50&&count>=50){notice("Ready! Hit Check score.");cheer();music([659,880])}
  else if(hit>=0){notice("★ "+tells[hit][0]+" · "+n+"/5");cheer();music([784])}
  if(input.value.length>=7000)notice("You’ve reached the 7,000-character limit.");
  save();
@@ -692,6 +727,11 @@ function showHistory(){
   row.append(make("span",prompts[r.prompt][0]),make("b",isEditLens(r)?scoreLabel(r.score):r.score+"% AI"));
   details.append(make("summary","Read response"),make("p",prompts[r.prompt][1]),make("blockquote",r.text));
   box.append(row,make("p",countWords(r.text)+" words · "+checkBingo(r.text).filter(Boolean).length+"/5 bingo · "+(isEditLens(r)?"EditLens · "+modelSources[r.method]:"Pangram · Legacy self-report"),"note"),details);
+  if(isEditLens(r)){
+   const btn=make("button","Share score","link historyShare");
+   btn.setAttribute("aria-label","Share score "+scoreLabel(r.score)+" for "+prompts[r.prompt][0]);
+   btn.onclick=()=>openShare(r,true);box.append(btn);
+  }
   area.append(box);
  }
  openPanel("history","Score history");
@@ -717,7 +757,6 @@ function copyText(str){
  try{return navigator.clipboard.writeText(str).then(()=>true,()=>false)}catch{return Promise.resolve(false)}
 }
 // Live previews belong to one draft. They never write scores or change focus.
-if(location.protocol==="file:")$("floatMode").href="https://manlikemishap.github.io/slopmachine/float/";
 const liveSwitch=$("liveSwitch"),liveStatus=$("liveStatus");
 let previewTask=null,previewTimer=null,previewResult=null,earliestPreview=0;
 function liveText(message,ready=false){
@@ -948,11 +987,78 @@ function displayResult(r,fresh){
  openPanel("result",win?"You fooled EditLens!":"Your result");
  if(fresh){music(win?[523,659,784,1046,784,1046]:[392,523,659]);if(win)confetti()}
 }
-$("shareBtn").onclick=async()=>{
- const r=lastScore;
- const msg="Slop Machine · "+prompts[r.prompt][0]+"\n"+scoreLabel(r.score)+" on Open Pangram EditLens ("+modelSources[r.method]+"). Written by me.\nBot Bingo "+checkBingo(r.text).filter(Boolean).length+"/5 · "+countWords(r.text)+" words";
- $("copyResultStatus").textContent=(await copyText(msg))?"Copied your score without your draft.":msg;
-};
+function sharedPromptIndex(search){
+ const n=new URLSearchParams(search).get("prompt");
+ if(!n||!/^[1-9]\d{0,2}$/.test(n))return -1;
+ return Number(n)<=prompts.length?Number(n)-1:-1;
+}
+function shareData(r){
+ if(!isEditLens(r)||!Number.isInteger(r.prompt)||!prompts[r.prompt])return null;
+ const label=prompts[r.prompt][0],score=scoreLabel(r.score);
+ const page=location.hostname==="manlikemishap.com"?"https://manlikemishap.com/slopmachine/":"https://manlikemishap.github.io/slopmachine/";
+ const url=page+"?prompt="+(r.prompt+1);
+ const text="I scored "+score+" for sounding like AI on Slop Machine. Can you "+(r.score===100?"match":"beat")+" my score on the same prompt?\n\n"+label+" · Open Pangram EditLens";
+ return {title:"Slop Machine",text,url};
+}
+function drawScorecard(r,share){
+ const canvas=$("scorecard"),c=canvas.getContext("2d");
+ c.imageSmoothingEnabled=false;
+ const sky=c.createLinearGradient(0,0,0,750);
+ sky.addColorStop(0,"#87ceff");sky.addColorStop(1,"#e4f8ff");
+ c.fillStyle=sky;c.fillRect(0,0,1200,750);
+ const p=brush(c);
+ for(const [x,y] of [[-65,186],[1005,144],[893,595],[-101,548]]){
+  p(x,y,300,36,"#ccedff");p(x+23,y-18,249,40,"#fffef5");p(x+53,y-47,180,40,"#fffef5");p(x+88,y-74,101,44,"#fffef5");
+ }
+ for(const [x,y,k] of [[114,98,18],[66,353,11],[1133,401,20],[1001,67,13],[958,646,16],[260,667,11],[400,615,8]]){
+  c.save();c.translate(x,y);c.scale(4,4);sparkle(brush(c),0,0,Math.round(k/4),"#fff6ad","#fff");c.restore();
+ }
+ c.drawImage($("logotype"),264,39,672,104);
+ const block=(x,y,w,h,col)=>{
+  p(x+20,y,w-40,h,col);p(x+10,y+10,w-20,h-20,col);p(x,y+20,w,h-40,col);
+ };
+ block(122,213,956,400,ink);block(130,221,940,369,"#d0c6e9");block(130,221,940,357,"#fffdf4");
+ c.drawImage($("robot"),940,105,192,148);
+ function line(s,y,font,color,max=866){
+  c.font=font;c.textAlign="center";c.textBaseline="middle";c.fillStyle=color;c.fillText(s,600,y,max);
+ }
+ line(prompts[r.prompt][0].toUpperCase(),285,"bold 36px monospace","#584499",754);
+ line(scoreLabel(r.score),412,"bold 154px monospace",r.score===100?"#096741":"#5136a5");
+ line(resultLine(r.score),526,"bold 35px Trebuchet MS, sans-serif",ink);
+ line("OPEN PANGRAM EDITLENS  /  "+modelSources[r.method].toUpperCase(),656,"bold 24px monospace",ink);
+ line(share.url.split("?")[0].replace("https://","").replace(/\/$/,""),701,"bold 31px Trebuchet MS, sans-serif",ink);
+ canvas.setAttribute("aria-label",share.text);
+}
+function openShare(r,fromHistory){
+ const share=shareData(r);
+ if(!share)return;
+ const status=$("copyResultStatus"),backup=$("copyFallback"),native=$("nativeShare");
+ status.textContent="";backup.hidden=true;
+ const message=share.text+"\n"+share.url;
+ backup.value=message;
+ native.hidden=typeof navigator.share!=="function"||(typeof navigator.canShare==="function"&&!navigator.canShare(share));
+ $("shareBack").textContent=fromHistory?"Back to history":"Back to result";
+ $("shareBack").onclick=()=>fromHistory?showHistory():displayResult(r,false);
+ $("copyShare").onclick=async()=>{
+  if(await copyText(message)){status.textContent="Score and game link copied.";backup.hidden=true}
+  else{backup.hidden=false;backup.focus();backup.select();status.textContent="Copy the selected text below."}
+ };
+ native.onclick=async()=>{
+  try{await navigator.share(share)}catch(err){if(err.name!=="AbortError")status.textContent="Try copying the score and link instead."}
+ };
+ const card=$("scorecard"),download=$("saveCard");
+ card.hidden=download.hidden=false;
+ try{
+  drawScorecard(r,share);
+  download.onclick=()=>{
+   const a=make("a");a.download="slop-machine-"+r.score+"-of-100.png";a.href=card.toDataURL("image/png");dialog.append(a);a.click();a.remove();
+  };
+ }catch{card.hidden=download.hidden=true;status.textContent=share.text}
+ openPanel("sharing","Share your score");
+}
+$("shareBtn").onclick=()=>openShare(lastScore,false);
+const requested=sharedPromptIndex(location.search);
+if(requested>=0&&!state.draft.trim()){state.prompt=requested;state.deck=[]}
 $("promptText").textContent=prompts[state.prompt][1];
 gate.reset(state.draft);
 soundButton();showBest();update(false);
