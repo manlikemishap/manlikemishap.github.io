@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Old Manhattan | Films</title>
+  <link rel="preload" href="../fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="film.css?v=5">
+  <script src="screening.js?v=5" defer></script>
+</head>
+<body>
+  <header class="mast">
+    <a href="../" class="back">&larr; Films</a>
+    <h1><i>Old</i> Manhattan</h1>
+    <button id="all" hidden>Play all <span>13:34</span></button>
+  </header>
+  <main>
+    <div class="screening">
+      <section id="player" aria-labelledby="title">
+        <header class="strip">
+          <h2>Now playing</h2>
+          <div class="transport" hidden>
+            <button aria-label="Previous scene" title="Previous scene">&larr;</button>
+            <button aria-label="Next scene" title="Next scene">&rarr;</button>
+          </div>
+        </header>
+        <div class="screen">
+          <video controls playsinline preload="none" poster="breakup.jpg?v=4" src="breakup.mp4?v=4" aria-labelledby="title"></video>
+          <button id="start" hidden aria-label="Play scene"></button>
+        </div>
+        <div class="caption" aria-live="polite">
+          <h3 id="title">Don&rsquo;t You Love Me?</h3>
+          <span id="length">3:02</span>
+        </div>
+        <a id="direct" hidden>Open video directly</a>
+      </section>
+      <section aria-labelledby="scenes">
+        <header class="strip"><h2 id="scenes">Scenes</h2></header>
+        <a class="scene" data-scene="elaines" href="elaines.mp4">
+          <img src="elaines.jpg" alt="">
+          <span><b>Elaine&rsquo;s</b><small>2:32</small></span>
+        </a>
+        <a class="scene" data-scene="breakup" href="breakup.mp4?v=4" aria-current="true">
+          <img src="breakup.jpg?v=4" alt="">
+          <span><b>Don&rsquo;t You Love Me?</b><small>3:02</small></span>
+        </a>
+        <a class="scene" data-scene="ending" href="ending.mp4?v=5">
+          <img src="ending.jpg?v=5" alt="">
+          <span><b>The Ending</b><small>8:00</small></span>
+        </a>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <a href="../">All films &nearr;</a>
+  </footer>
+</body>
+</html>

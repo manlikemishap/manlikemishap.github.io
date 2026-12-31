@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#fcfbf7">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Films</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23161958' d='M3 1L23 12 3 23z'/%3E%3C/svg%3E">
+  <link rel="preload" href="fonts/newsreader-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="screen.css?v=7">
+  <link rel="stylesheet" href="bird-mix.css">
+  <script src="bird-calls.js" defer></script>
+  <script src="bird-mix.js" defer></script>
+  <script src="projection.js?v=birds" defer></script>
+  <style>
+    .drive-link { display: grid; align-items: center; grid-template-columns: var(--still) 1fr auto; gap: var(--gap); padding: 14px 0; text-decoration: none; color: var(--blue); }
+    .drive-link img { width: 100%; height: auto; display: block; }
+    .drive-link:hover h3 { text-decoration: underline; }
+    .drive-link small { display: block; font-size: 13px; margin-top: 4px; line-height: 1.3; }
+    .drive-link .time::before { display: none; }
+  </style>
+</head>
+<body id="top">
+  <header class="mast">
+    <h1>Films</h1>
+    <button class="run" id="play-all" hidden>Play all <span>16:35</span></button>
+  </header>
+
+  <main>
+    <section id="screen" aria-label="Film player" hidden>
+      <header class="strip">
+        <h2>Now playing</h2>
+        <div class="transport">
+          <button id="prev" aria-label="Previous film">&larr;</button>
+          <button id="next" aria-label="Next film">&rarr;</button>
+        </div>
+      </header>
+      <div class="projection">
+        <video id="movie" playsinline preload="none" poster="media/bannie-hall.jpg"></video>
+        <button id="start" aria-label="Play Bannie Hall"></button>
+      </div>
+      <div class="bird-mix" hidden>
+        <label for="calls">Bird calls</label>
+        <button type="button" title="Fewer birds" aria-label="Fewer birds">&minus;</button>
+        <input id="calls" type="range" min="0" max="5" step="1" value="2">
+        <button type="button" title="More birds" aria-label="More birds">+</button>
+        <output for="calls"></output>
+      </div>
+      <div class="caption">
+        <h3 id="title" aria-live="polite"></h3>
+        <span id="duration"></span>
+      </div>
+      <div id="more"></div>
+    </section>
+
+    <div class="program">
+      <header class="strip">
+        <h2>Program</h2>
+      </header>
+      <section id="art" aria-labelledby="art-series">
+        <header>
+          <h2 id="art-series">Can you separate the <i>art</i> from the <i>artist</i></h2>
+          <button class="run" hidden>Play series</button>
+        </header>
+        <ul class="films">
+          <li id="bannie-hall" data-aspect="478 / 360">
+            <a class="film" href="media/bannie-hall.mp4" aria-label="Play Bannie Hall, 2 minutes 9 seconds">
+              <img src="media/bannie-hall.jpg" alt="Annie facing a black silhouette on the sidewalk." width="478" height="360">
+              <h3>Bannie Hall</h3><span class="time">2:09</span>
+            </a>
+          </li>
+          <li id="old-manhattan" data-captions>
+            <a class="film" href="media/manhattan.mp4" aria-label="Play Old Manhattan, 9 seconds">
+              <img src="media/manhattan-still.jpg" alt="Tracy looking across the table." width="360" height="154">
+              <h3>Old Manhattan</h3><span class="time">0:09</span>
+            </a>
+            <a class="extra" href="old-manhattan/index.html">All three scenes &nearr;</a>
+          </li>
+          <li id="cut-gems" data-aspect="16 / 9">
+            <a class="film" href="media/cut-gems.mp4?v=852" aria-label="Play Cut Gems, 8 minutes 52 seconds">
+              <img src="media/cut-gems.jpg" alt="Howard and Julia in the jewelry showroom." width="1080" height="452">
+              <h3>Cut Gems</h3><span class="time">8:52</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+      <section id="birds" aria-labelledby="birds-series">
+        <header>
+          <h2 id="birds-series">Avian <i>Garde</i></h2>
+          <button class="run" hidden>Play series</button>
+        </header>
+        <ul class="films">
+          <li id="the-other-birds" data-captions data-aspect="4 / 3" data-score="lecture">
+            <a class="film" href="media/other-birds.mp4?v=moving" aria-label="Play The Other Birds, 5 minutes 11 seconds">
+              <img src="media/other-birds.jpg?v=moving" alt="Hitchcock carving a roast in his study." width="636" height="352">
+              <h3>The Other Birds</h3><span class="time">5:11</span>
+            </a>
+          </li>
+          <li id="the-birds-near-you" data-captions data-score="excerpt">
+            <a class="film" href="media/near-you.mp4?v=photo" aria-label="Play The Birds (near you), 14 seconds">
+              <img src="media/near-you.jpg?v=photo" alt="A red-tailed hawk flies past the words Or imagined!" width="636" height="352">
+              <h3>The Birds (near you)</h3><span class="time">0:14</span>
+            </a>
+            <a class="extra" href="/birds/">All 50 states &nearr;</a>
+          </li>
+        </ul>
+      </section>
+      <section aria-labelledby="interactive-series">
+        <header><h2 id="interactive-series">Double <i>Feature</i></h2></header>
+        <ul class="films">
+          <li id="cruise-control">
+            <a class="drive-link" href="cruise-control.html?v=51">
+              <img src="cruise-control.jpg" alt="" width="540" height="300">
+              <div><h3>Cruise Control</h3><small>If the bus drops below 50 mph, you have to watch <i>Speed 2</i>.</small></div>
+              <span class="time">Drive &nearr;</span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <details id="credits">
+      <summary>Bird photographs, footage &amp; sound</summary>
+      <h3>Field recordings</h3>
+      <p>Edited excerpts from the U.S. Fish and Wildlife Service:
+        <a href="https://commons.wikimedia.org/wiki/File:Loons.ogg">common loon</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Purple_Martins_(Progne_subis).ogg">purple martins</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Baby_pelican.ogg">pelican chick</a>,
+        <a href="https://commons.wikimedia.org/wiki/File:Cape_May_Shorebirds_closer.ogg">laughing gulls</a> and
+        <a href="https://commons.wikimedia.org/wiki/File:Shorebirds.ogg">tern colony</a>.
+      </p>
+      <h3>The Other Birds</h3>
+      <p>Film cutouts, stabilized, masked, retimed and color adjusted:
+        <a href="https://commons.wikimedia.org/wiki/File:Cardinals_and_white-throated_sparrows.webm">Cardinals and white-throated sparrows</a> by Virginia State Parks and
+        <a href="https://commons.wikimedia.org/wiki/File:Fratercula_arctica_-Skellig_Michael,_County_Kerry,_Ireland-8.ogv">Atlantic puffins on Skellig Michael</a> by IrishFireside
+        (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>).
+      </p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:A_Great_Gray_Owl_perched_on_a_branch_(53482678428).jpg">Great gray owl</a> &mdash; A. Falgoust, National Park Service</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Roseate_Spoonbill_balancing_KSC99pp0364.jpg">Roseate spoonbill</a> &mdash; NASA, Kennedy Space Center</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Northern_cardinal_male_(51144729051).jpg">Northern cardinal</a> and <a href="https://commons.wikimedia.org/wiki/File:Belted_kingfisher_(52842368381).jpg">belted kingfisher</a> &mdash; Courtney Celley, USFWS</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Atlantic_Puffin_(8574372061).jpg">Atlantic puffin</a> &mdash; Fred Yost, USFWS (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Blue-footed_Booby_(48029519933).jpg">Blue-footed booby</a> &mdash; Andy Morffew (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Emperor_penguin.jpg">Emperor penguin</a> &mdash; Michael Van Woert, NOAA</li>
+      </ul>
+      <h3>The Birds (near you)</h3>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Canada_goose_in_flight.jpg">Canada goose</a> &mdash; Alexis Lours (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Red-tailed_hawk_soaring_over_Canaan_Valley_National_Wildlife_Refuge.jpg">Red-tailed hawk</a> &mdash; USFWS (<a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:TurkeyVultureInFlight.JPG">Turkey vulture</a> &mdash; USFWS</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Great_Blue_Heron_4.jpg">Great blue heron</a> &mdash; Hardyplants (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)</li>
+      </ul>
+    </details>
+    <a href="#top">Back to top &uarr;</a>
+  </footer>
+</body>
+</html>

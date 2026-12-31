@@ -1,0 +1,10 @@
+nalu.js by Kyle McDonald, copyright 2026, MIT (see ../licenses/nalu.txt).
+https://github.com/kylemcdonald/nalu.js/tree/cef60e47507f81388961871a4301ab21531931aa/web/lib
+
+This directory contains the unmodified runtime from the above revision.
+The Milky Way image in that runtime is derived from a photograph credited to
+NOIRLab/NSF/AURA/E. Slawik/M. Zamani, https://noirlab.edu/public/images/noirlab2430b/
+under CC BY 4.0, https://creativecommons.org/licenses/by/4.0/.
+Star data: Yale Bright Star Catalogue.
+
+Viewer: Three.js (../licenses/three.txt) and Lucide (../licenses/lucide.txt).

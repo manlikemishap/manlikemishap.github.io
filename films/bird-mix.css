@@ -1,0 +1,30 @@
+.bird-mix:not([hidden]) {
+  display: grid;
+  grid-template-columns: auto 42px minmax(0,1fr) 42px 3em;
+  align-items: center;
+  gap: 4px;
+  min-height: 54px;
+  color: var(--blue, #161715);
+  border-bottom: 1px solid var(--line, #c4c4bc);
+  font-size: 15px;
+  font-weight: 640;
+  letter-spacing: 0;
+  touch-action: none;
+}
+.bird-mix label { display: block; min-height: auto; white-space: nowrap; }
+.bird-mix output { text-align: right; font-size: 14px; font-variant-numeric: tabular-nums; }
+.bird-mix input {
+  cursor: pointer;
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  height: 40px;
+  accent-color: var(--red, #b32219);
+}
+.bird-mix button { height: 42px; font: 500 24px/1 var(--sans, Public), sans-serif; text-decoration: none; }
+.bird-mix button:disabled { opacity: .35; cursor: default; }
+.bird-mix:not([hidden]) + .caption { margin-top: 16px; }
+.projection:has(+ .bird-mix:not([hidden])) { max-height: max(205px, calc(100dvh - 176px)); }
+@media (max-width: 400px) {
+  .bird-mix:not([hidden]) { gap: 1px; font-size: 14px; }
+}
