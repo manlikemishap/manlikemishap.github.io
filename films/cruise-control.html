@@ -104,6 +104,7 @@ dialog .row:last-child{margin-top:24px} dialog .primary{padding:12px 16px;min-wi
 @media(max-width:740px) and (max-height:880px){main{padding-top:10px}.top{display:none}h1{font-size:8vw}.lede{font-size:14px}header{gap:9px}.stage{margin-top:9px}.viewport{aspect-ratio:2.1/1}.devices button{padding:7px 10px}.rail{height:26px}.cab{padding:5px 9px}.pad button{height:46px}}
 @media(prefers-reduced-motion:reduce){#change.hitting{animation:none}}
 </style>
+<body class="big fast">
 <main>
 <header>
 <div>
@@ -129,12 +130,12 @@ dialog .row:last-child{margin-top:24px} dialog .primary{padding:12px 16px;min-wi
 </section>
 </div>
 <div class="cab">
-<div class="speedbox"><div id="mph">051</div><span>MPH</span></div>
+<div class="speedbox"><div id="mph">075</div><span>MPH</span></div>
 <div class="meter" aria-hidden="true" id="meter"></div>
 <div class="stats"><div><span id="clockLabel">Time left</span><b id="timer">1:00</b></div><div>Speed 2<b id="penalty">0.0s</b></div></div>
 </div>
 <div class="controls">
-<div class="actions"><button id="play" class="primary">▶ &nbsp;Start drive</button><button id="reset" class="outline" aria-label="Restart drive">Restart</button><button id="big" class="outline" aria-label="Toggle large movie screen">Cinema</button></div>
+<div class="actions"><button id="play" class="primary">▶ &nbsp;Start drive</button><button id="reset" class="outline" aria-label="Restart drive">Restart</button><button id="big" class="outline">Split screen</button></div>
 <div id="hint">Hold ↑ to drive. Steer ← →. Brake ↓. Space pauses.</div>
 <div class="pad"><button id="left" aria-label="Steer left"><span>←</span></button><button id="right" aria-label="Steer right"><span>→</span></button><button id="down"><span>↓</span> Brake</button><button id="up"><span>↑</span> Gas</button></div>
 </div>
@@ -847,7 +848,7 @@ window.createRoad=function createRoad(canvas){
 'use strict'
 const $=id=>document.getElementById(id)
 const road=createRoad($('road')),movies=[$('boat'),$('bus')],keys=new Set(),held=new Map(),buttons=['left','right','up','down']
-const startSpeed=51
+const startSpeed=75
 let recovering=false,t=0,mph=startSpeed,owed=0,running=false,complete=false,fast=false,endless=false,custom=false,sound=true,last=0,hit=0,lastDemo=-1,lastHUD=-1,lastSec=-1,ctx,fx,engine,eng,generation=0,serial=0,best=Infinity,loadRev=0
 let activeURLs=[],pending=[null,null]
 const included=['cruise-boat.mp4','cruise-bus.mp4']
@@ -1083,4 +1084,4 @@ movies.forEach(v=>v.addEventListener('error',()=>{
 if(included)attachIncluded()
 reset();requestAnimationFrame(loop)
 })()
-</script></html>
+</script></body></html>
