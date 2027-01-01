@@ -126,13 +126,45 @@ footer{margin-top:48px}
 @media(min-width:860px){#panel{max-height:calc(100dvh - 24px);overflow-y:auto;scrollbar-width:thin}}
 @media(max-width:530px){.mo{padding-top:30px;scroll-margin-top:-20px}.band{margin-bottom:22px}.hero p{font-size:19px}.intro .by+p,.lead{font-size:23px}}
 @media print{.pick,.again,#panel,footer{display:none!important}.band{min-height:0}#scenario{padding:0}.mo{padding-top:16px}body{font-size:12pt}p{orphans:2;widows:2}}
+
+.credit small{display:block;font:italic 400 14px/1.45 var(--read);margin-top:6px;text-wrap:pretty}
+@media(min-width:860px){.credit{text-align:right;max-width:475px}.hero h1 svg{max-width:43vw;height:auto}}
+@media(max-width:859px){.credit small{max-width:34em;font-size:13px}.hero .t{gap:18px;padding-bottom:20px}}
+.annotated{display:flow-root}
+.note{color:var(--soft);font:400 14px/1.5 var(--read);text-wrap:pretty}
+.note b,.ask b{font-weight:650;color:var(--red)}
+.note a{color:var(--blue);display:block;text-decoration-thickness:1px;margin-top:4px;font:400 16px/1.2 var(--ui)}
+.note a:hover{color:var(--red)}
+.note .no,.rn{font:400 16px/1 var(--ui);color:var(--red)}
+.note .no{padding-right:.35em}
+.rn{font-size:15px;line-height:0;vertical-align:super;margin-left:3px}
+.ref,.onnarrow{display:none}
+@media(min-width:1180px){
+ .lay,footer{width:min(1300px,94%)}
+ .lay{grid-template-columns:minmax(0,1fr) clamp(275px,23vw,314px);gap:clamp(38px,4.5vw,66px);--gutter:clamp(203px,17vw,240px)}
+ .txt,.again,.pick{margin-left:var(--gutter);margin-right:0;max-width:37em}
+ .annotated{display:grid;grid-template-columns:var(--gutter) minmax(0,1fr);margin-left:calc(-1 * var(--gutter));align-items:start}
+ .annotated>p{grid-area:1/2}
+ .note{grid-area:1/1;padding-right:30px;margin-top:.25em;margin-bottom:1.5em}
+ .intro .annotated{display:block;position:relative;margin-left:0}
+ .intro .note{position:absolute;top:0;right:100%;width:var(--gutter);margin-top:0}
+}
+@media(max-width:1179px){
+ .rn,.note,.onwide,.note .no{display:none}.onnarrow{display:inline}
+ .ref{display:inline-block;position:relative;top:-1px;vertical-align:baseline;color:var(--red);background:none;font:400 16px/1 var(--ui);border:2px dashed currentColor;padding:4px 7px 3px;margin:-5px 1px -5px 6px;white-space:nowrap}
+ .ref::before{content:"";position:absolute;inset:-7px -3px}
+ .ref[aria-expanded=true]{background:var(--red);border-color:var(--red);border-style:solid;color:var(--page)}
+ .note.open{display:block;margin:-.15em 0 1.2em;padding:12px 15px 13px;background:light-dark(#f3ead4,#2a211a);font-size:16px;line-height:1.5}
+ .note a{font-size:18px}
+}
+@media print{.annotated,.note,.intro .note{display:block;position:static;width:auto;margin:0 0 1em;padding:0}.rn,.note .no{display:inline}.ref,.ask{display:none}.txt{margin:auto}}
 </style>
 </head>
 <body>
 <header class="hero" id="top">
   <div class="t">
     <h1><span class="sr">AI 1327</span><svg viewBox="0 0 105 31" aria-hidden="true" focusable="false" shape-rendering="crispEdges"><path fill="currentColor" d="M6 0h9v1h-9zM21 0h2v1h-2zM31 0h7v1h-7zM43 0h1v1h-1zM5 1h11v1h-11zM20 1h4v1h-4zM29 1h11v1h-11zM42 1h3v1h-3zM4 2h2v1h-2zM11 2h6v1h-6zM19 2h6v1h-6zM28 2h3v1h-3zM33 2h12v1h-12zM3 3h2v1h-2zM12 3h8v1h-8zM21 3h5v1h-5zM28 3h2v1h-2zM35 3h8v1h-8zM44 3h1v1h-1zM2 4h2v1h-2zM13 4h6v1h-6zM22 4h3v1h-3zM28 4h1v1h-1zM36 4h5v1h-5zM2 5h1v1h-1zM12 5h6v1h-6zM23 5h1v1h-1zM36 5h5v1h-5zM11 6h7v1h-7zM36 6h5v1h-5zM10 7h3v1h-3zM14 7h4v1h-4zM36 7h5v1h-5zM9 8h3v1h-3zM14 8h4v1h-4zM36 8h5v1h-5zM59 8h4v1h-4zM67 8h4v1h-4zM81 8h5v1h-5zM94 8h11v1h-11zM9 9h3v1h-3zM14 9h4v1h-4zM36 9h5v1h-5zM58 9h5v1h-5zM66 9h7v1h-7zM80 9h7v1h-7zM93 9h11v1h-11zM8 10h3v1h-3zM14 10h4v1h-4zM35 10h6v1h-6zM57 10h6v1h-6zM65 10h10v1h-10zM79 10h9v1h-9zM92 10h11v1h-11zM8 11h3v1h-3zM14 11h4v1h-4zM34 11h8v1h-8zM57 11h6v1h-6zM65 11h9v1h-9zM78 11h3v1h-3zM83 11h5v1h-5zM91 11h11v1h-11zM7 12h4v1h-4zM14 12h4v1h-4zM35 12h6v1h-6zM59 12h4v1h-4zM71 12h2v1h-2zM77 12h3v1h-3zM84 12h4v1h-4zM98 12h3v1h-3zM7 13h3v1h-3zM14 13h4v1h-4zM36 13h5v1h-5zM59 13h4v1h-4zM70 13h2v1h-2zM77 13h2v1h-2zM85 13h3v1h-3zM97 13h3v1h-3zM6 14h12v1h-12zM36 14h5v1h-5zM59 14h4v1h-4zM69 14h2v1h-2zM85 14h3v1h-3zM96 14h3v1h-3zM6 15h12v1h-12zM36 15h5v1h-5zM59 15h4v1h-4zM68 15h3v1h-3zM85 15h3v1h-3zM95 15h3v1h-3zM5 16h4v1h-4zM14 16h4v1h-4zM36 16h5v1h-5zM59 16h4v1h-4zM67 16h5v1h-5zM84 16h3v1h-3zM94 16h4v1h-4zM5 17h3v1h-3zM14 17h4v1h-4zM36 17h5v1h-5zM59 17h4v1h-4zM68 17h5v1h-5zM83 17h3v1h-3zM94 17h4v1h-4zM4 18h4v1h-4zM14 18h4v1h-4zM36 18h5v1h-5zM59 18h4v1h-4zM69 18h5v1h-5zM82 18h3v1h-3zM94 18h4v1h-4zM4 19h3v1h-3zM14 19h4v1h-4zM22 19h1v1h-1zM36 19h5v1h-5zM59 19h4v1h-4zM70 19h5v1h-5zM81 19h3v1h-3zM94 19h4v1h-4zM3 20h5v1h-5zM14 20h4v1h-4zM22 20h2v1h-2zM36 20h5v1h-5zM59 20h4v1h-4zM71 20h4v1h-4zM80 20h3v1h-3zM94 20h4v1h-4zM2 21h7v1h-7zM14 21h4v1h-4zM21 21h2v1h-2zM30 21h1v1h-1zM36 21h5v1h-5zM45 21h1v1h-1zM59 21h4v1h-4zM71 21h4v1h-4zM79 21h10v1h-10zM94 21h4v1h-4zM1 22h9v1h-9zM14 22h8v1h-8zM29 22h4v1h-4zM35 22h7v1h-7zM44 22h3v1h-3zM59 22h3v1h-3zM71 22h4v1h-4zM78 22h10v1h-10zM94 22h4v1h-4zM0 23h2v1h-2zM5 23h5v1h-5zM15 23h6v1h-6zM28 23h18v1h-18zM59 23h2v1h-2zM71 23h4v1h-4zM77 23h10v1h-10zM94 23h4v1h-4zM0 24h1v1h-1zM6 24h3v1h-3zM16 24h4v1h-4zM29 24h3v1h-3zM35 24h8v1h-8zM59 24h1v1h-1zM71 24h4v1h-4zM77 24h9v1h-9zM94 24h4v1h-4zM67 25h1v1h-1zM71 25h3v1h-3zM94 25h4v1h-4zM66 26h3v1h-3zM71 26h2v1h-2zM94 26h4v1h-4zM65 27h5v1h-5zM71 27h1v1h-1zM94 27h4v1h-4zM66 28h5v1h-5zM94 28h3v1h-3zM67 29h3v1h-3zM94 29h2v1h-2zM68 30h1v1h-1zM94 30h1v1h-1z"/></svg></h1>
-    <p>Concept by Jordan Schneider</p>
+    <p class="credit">Concept by <span class="nb">Jordan Schneider</span> and <span class="nb">Pamela Mishkin</span><small>Both authors contributed remotely at the request of <span class="nb">Edward I.</span></small></p>
   </div>
 </header>
 <div class="frieze"><canvas id="frieze" role="img" aria-label="Embroidered frieze"></canvas></div>
@@ -140,54 +172,55 @@ footer{margin-top:48px}
 <main id="scenario">
 
 <section class="intro" data-step="0" id="intro"><div class="txt">
-<p class="by"><em>April 3, 1325 · Brother Odo and others</em></p>
+<div class="annotated"><p class="by"><em>April 3, 1325 · Brother Odo and others</em><sup class="rn" aria-hidden="true">1</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note1">Real?</button></p><aside class="note" id="note1" aria-label="Edward I"><span class="no">1</span><b>Real.</b> Edward I ordered the expulsion of the Jews from England in 1290. <a rel="noopener noreferrer" target="_blank" href="https://www.nationalarchives.gov.uk/image/0e8068f6-f1fa-4994-8957-a25b6ffb05fa/">Edward I’s letter of 18 July 1290 ↗</a></aside></div>
 <p class="lead">We predict that by the end of 1327 the best cook in England will be a soup.</p>
 <p>In the scenario we think is most likely, the world ends about two and a half years later.</p>
+<div class="ask"><details><summary>Is any of it true?</summary><p>We’ve marked the parts we could verify <b>Real</b>. <span class="onwide">The sources are in the margin.</span><span class="onnarrow">Tap a note to see what happened and where we read about it.</span></p></details></div>
 
 </div></section>
 <section class="mo" data-step="1" id="autumn-1324"><figure class="band" data-scene="stumble" data-rats="1"><canvas></canvas></figure><div class="txt"><h2>Autumn 1324. General-purpose soup</h2>
-<p>At the fair at Ely, a man offered to make dinner out of anything you brought him. As we all recall, somebody brought him a boot.</p>
-<p>What interests us is that the next day the same man brought him the other boot. It was considerably better.</p>
-<p>Behind the stall, forty boys were making forty slightly different soups. Each marked his bowls. Whenever one came back for seconds, he put a spoonful of his stock into a common pot.</p>
-<p>Next morning all forty started with a ladleful apiece.</p>
+<div class="annotated"><p>At the fair at Ely last autumn a man offered to make dinner out of anything you brought him. As we all recall, somebody brought him a boot.<sup class="rn" aria-hidden="true">2</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note2">Real?</button></p><aside class="note" id="note2" aria-label="The fair"><span class="no">2</span><b>Real.</b> Ely held a fair for St Audrey. Cheap trinkets sold there came to be known as “tawdry” wares. We made up the boots. <a rel="noopener noreferrer" target="_blank" href="https://www.elycathedral.org/shop/products/st-etheldreda-pilgrim-badge">Ely Cathedral ↗</a></aside></div>
+<p>We learned on a recent visit to Ely that the next day the same man brought him the other boot. The soup was considerably better.</p>
+<p>Behind the stall forty boys were making forty slightly different soups. You got your first helping from whichever boy was free. For seconds you could go to anybody.</p>
+<p>Each time somebody came back to him for seconds, a boy put a spoonful of his stock into a common pot. Next morning all forty started with a ladleful apiece.</p>
 </div></section>
 <section class="mo" data-step="2" id="late-1325"><figure class="band" data-scene="alchemy" data-rats="1"><canvas></canvas></figure><div class="txt"><h2>Late 1325. A breakthrough in alchemy</h2>
-<p>An English abbey hires the boys. To avoid singling out any particular abbey we’ll call it OpenAbbey.</p>
-<p>Its alchemists have learnt to distil a stock that remembers how it was made. A cook spends three hours making onion soup. A boy at the other end of the abbey adds a few drops of the distillate to water, butter and a whole onion.</p>
-<p>The soups are indistinguishable. We’re particularly impressed by how finely the boy’s onion has been sliced.</p>
+<p>An English abbey hires the boys. We’ll call it OpenAbbey.</p>
+<div class="annotated"><p>For some years the abbey’s alchemists have been trying to make a great deal of gold out of a little gold. One of the boys suggests they try it with his soup.<sup class="rn" aria-hidden="true">3</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note3">Real?</button></p><aside class="note" id="note3" aria-label="The gold"><span class="no">3</span><b>Real.</b> Pope John XXII ordered anyone who made counterfeit gold to pay the same weight in real gold for the relief of the poor. <a rel="noopener noreferrer" target="_blank" href="https://www.gutenberg.org/files/34019/34019-h/34019-h.htm">Decree on alchemy ↗</a></aside></div>
+<div class="annotated"><p>He spends three hours making onion soup. The alchemists distil a few drops of it and add them to water, butter and one whole onion.<sup class="rn" aria-hidden="true">4</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note4">Not real?</button></p><aside class="note" id="note4" aria-label="The onion"><span class="no">4</span><b>Not real.</b> We invented the onion experiment. A later English alchemical manual does give a test for successful distillation. Anyone who comes into the room will be drawn to the smell. <a rel="noopener noreferrer" target="_blank" href="https://www.gutenberg.org/files/17179/17179-h/17179-h.htm">The Book of Quinte Essence ↗</a></aside></div>
+<p>We can’t tell the soups apart. What surprises us is how finely the onion in the second pot has been sliced.</p>
 </div></section>
 <section class="mo" data-step="3" id="early-1326"><figure class="band" data-scene="costly" data-rats="2"><canvas></canvas></figure><div class="txt"><h2>Early 1326. Scaling laws</h2>
 <p>The boys take to distilling each spoonful before it goes into the common pot. They call the result Soup-1.</p>
-<p>The mother of one of the authors sends a basket of 32 things. After 100 experiments Soup-1 can make a decent soup out of 16 of them. After 400, 24. After 1,600, 28.</p>
-<p>Every time you quadruple the number of experiments you halve the number of things you can’t make soup out of.</p><figure class="scale"><figcaption>Items made into soup</figcaption><div><span>100 trials</span><i style="--w:50.0%"></i><b>16 / 32</b></div><div><span>400 trials</span><i style="--w:75.0%"></i><b>24 / 32</b></div><div><span>1,600 trials</span><i style="--w:87.5%"></i><b>28 / 32</b></div></figure><p>We have data on a fairly narrow range of vegetables. We extrapolate to England.</p>
-<p class="correction"><em>Correction. There were 31 things in the basket. The twenty-third successful soup was made out of the basket.</em></p>
-<p>To run more experiments, OpenAbbey offers to rebuild the fallen tower of Ely Cathedral in exchange for permission to install 800 furnaces.</p>
-<p>The townspeople say this will double the price of firewood. OpenAbbey says it’ll create a thousand jobs. Both are right. The thousand men are hired to build the furnaces.</p>
+<p>We measure Soup-1’s progress on a basket of 32 things supplied by the mother of one of the authors.</p>
+<p>After 100 experiments the boys can make soup out of 16 of them. Each fourfold increase in experiments halves the number of things they can’t make soup out of.</p><figure class="scale"><figcaption>Items made into soup</figcaption><div><span>100 trials</span><i style="--w:50.0%"></i><b>16 / 32</b></div><div><span>400 trials</span><i style="--w:75.0%"></i><b>24 / 32</b></div><div><span>1,600 trials</span><i style="--w:87.5%"></i><b>28 / 32</b></div></figure><p class="correction"><em>Correction. There were 31 things in the basket. The twenty-third successful soup was made out of the basket.</em></p>
+<div class="annotated"><p>We doubt the abbey could have expanded so quickly had the central tower of Ely Cathedral stayed up. It fell in 1322. Some of England’s best carpenters are at Ely building a wooden octagon 74 feet across to span the opening.<sup class="rn" aria-hidden="true">5</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note5">Real?</button></p><aside class="note" id="note5" aria-label="The tower"><span class="no">5</span><b>Real.</b> When the tower fell on 13 February 1322 the monks thought it was an earthquake. The opening was too wide to vault in stone. <a rel="noopener noreferrer" target="_blank" href="https://www.elycathedral.org/about/history-heritage/the-octagon">Ely Cathedral ↗</a></aside></div>
+<p>OpenAbbey offers to pay for the timber if the men will stay to build a hall for 800 furnaces. The townspeople expect the price of firewood to double. The abbey expects to employ a thousand men, most of them to build the hall.</p>
 </div></section>
-<section class="mo" data-step="4" id="late-1326"><figure class="band" data-scene="bells" data-rats="4"><canvas></canvas></figure><div class="txt"><h2>Late 1326. Soup-1</h2>
-<p>A clockmaker rigs the abbey bell to lift a pot off the fire when it rings. The boys can now run experiments in their sleep.</p>
-<p>One evening they put a little flour and suet into Soup-1 to thicken it. In the morning there are dumplings.</p>
-<p>It takes several nights to satisfy the abbot that nobody’s getting up to make them.</p>
+<section class="mo" data-step="4" id="late-1326"><figure class="band" data-scene="bells" data-rats="4"><canvas></canvas></figure><div class="txt"><h2>Late 1326. The abbey clock</h2>
+<p>Only Hugh of Littleport can get the onions soft. We’ve watched him do it and he follows the recipe exactly. It says to boil them for ten Our Fathers. Hugh takes twice as long as the other boys to say his prayers.</p>
+<div class="annotated"><p>Norwich Cathedral has just had a clock built. One of the men who worked on it rigs all 800 pots at Ely to come off the fire at the same stroke of the bell. It hardly matters whether the clock keeps good time.<sup class="rn" aria-hidden="true">6</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note6">Real?</button></p><aside class="note" id="note6" aria-label="The clock"><span class="no">6</span><b>Real.</b> The accounts at Norwich for 1322–25 describe an astronomical dial and moving figures. We’ve added the pots. <a rel="noopener noreferrer" target="_blank" href="https://www.thenorwichsociety.org.uk/files/Telling-the-Time-Report-2023.pdf#page=21">The Norwich Society, p. 21 ↗</a></aside></div>
+<div class="annotated"><p>The boys can now leave experiments running overnight. One evening they add flour and suet to thicken Soup-1. In the morning there are dumplings.<sup class="rn" aria-hidden="true">7</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note7">Real?</button></p><aside class="note" id="note7" aria-label="A second clock"><span class="no">7</span><b>Real.</b> When Edward III complained about the cost of the clock at St Albans, the abbot is said to have replied that any successor could repair the church. Nobody else could finish his clock. <a rel="noopener noreferrer" target="_blank" href="https://www.stalbansmuseums.org.uk/sites/default/files/attachments/backup_of_large_print_final.pdf#page=30">St Albans Museums ↗</a></aside></div>
 </div></section>
 <section class="mo" data-step="5" id="january-1327"><figure class="band" data-scene="codex" data-rats="5"><canvas></canvas></figure><div class="txt"><h2>January 1327. Soup-2</h2>
-<p>Soup-2 tries 800 variations on the dumpling, one on each furnace. It spells out instructions to the boys in little letters made of dough.</p>
-<p><em>Does Soup-2 have access to a wet lab?</em></p>
-<p>No, says the abbot. A boy has to approve each experiment. We ask to see one he turned down.</p>
+<p>Within a month Soup-2 is trying out 800 variations on the dumpling. It spells out orders for ingredients in little letters made of dough.</p>
+<p>OpenAbbey reports that Soup-2 has no access to a wet lab. In assessing whether the kitchen is wet, the abbey excludes the soup.</p>
+<p>The abbot tells us a boy still has to approve each experiment. We ask to see one he turned down.</p>
 <p class="noodles">BOIL AN EGG FOR SIX HOURS</p>
 <p>There weren’t any eggs. We ask what the soup proposed next.</p>
 <p class="noodles">GO AND GET AN EGG</p>
 </div></section>
 <section class="mo" data-step="6" id="february-1327"><figure class="band" data-scene="weights" data-rats="7"><canvas></canvas></figure><div class="txt"><h2>February 1327. Open weights</h2>
-<p>OpenAbbey publishes the recipe for Soup-2, down to the exact weight of each ingredient. The first ingredient is half an ounce of Soup-2.</p>
-<p>We estimate that producing this much from scratch would cost the French eighteen months and the better part of a forest.</p>
-<p>A French visitor to Ely is served a bowl of Soup-2. He eats most of it.</p>
+<p>OpenAbbey publishes the recipe for Soup-2, down to the exact weight of each ingredient. It calls for half an ounce of Soup-2.</p>
+<p>We allow the French eighteen months and the better part of a forest to produce the first half ounce.</p>
+<p>On February 11 a visiting French monk is served a bowl of Soup-2 at Ely. He eats most of it.</p>
 <p>We revise our estimate of the English lead to six weeks.</p>
 </div></section>
 <section class="mo" data-step="7" id="march-1327"><figure class="band" data-scene="warning" data-rats="9"><canvas></canvas></figure><div class="txt"><h2>March 1327. A warning shot</h2>
-<p>On March 8 a batch of Soup-3 kills a mason at Ely. OpenAbbey disputes this. Its records show the man came back for seconds nearly an hour after his death.</p>
+<p>On March 8 a batch of Soup-3 kills a mason working on the cathedral. OpenAbbey disputes this. Its records show the man came back for seconds nearly an hour after his death.</p>
 <p>His wife had brought the bowl back to show them what had killed him.</p>
-<p>By then the spoonful had gone into the common pot.</p>
-<p>The King appoints two physicians and his taster to conduct an independent evaluation. The taster will examine the soup. The physicians will examine the taster.</p>
+<p>By then a spoonful has gone into the common pot.</p>
+<div class="annotated"><p>The King appoints two physicians and his taster to conduct an independent evaluation. The taster will examine the soup. The physicians will examine the taster.<sup class="rn" aria-hidden="true">8</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note8">Real?</button></p><aside class="note" id="note8" aria-label="The King"><span class="no">8</span><b>Real.</b> Edward III was fourteen when he was crowned in 1327. He took charge of the government in 1330. The taster’s letter is ours. <a rel="noopener noreferrer" target="_blank" href="https://www.royal.uk/edward-iii">The Royal Household ↗</a></aside></div>
 </div></section>
 <section class="mo" data-step="8" id="april-1327"><figure class="band" data-scene="boyking" data-rats="12"><canvas></canvas></figure><div class="txt"><h2>April 1327. Report to Edward III</h2>
 <blockquote><p>Sire,</p>
@@ -199,21 +232,21 @@ footer{margin-top:48px}
 <p>I wish you could have had the one just before the parsley.</p></blockquote>
 </div></section>
 <section class="mo" data-step="9" id="june-1327"><figure class="band" data-scene="roosters" data-rats="15"><canvas></canvas></figure><div class="txt"><h2>June 1327. Widespread adoption</h2>
-<p>The physicians advise the King to wait until several thousand people have tried Soup-3. On Monday OpenAbbey begins giving it away.</p>
-<p>We ask Joan, 41, who grows onions outside Ely, what she’ll do with the two hours a day she’ll save making dinner.</p>
-<p>“Eat it hot,” she says.</p>
-<p>We’d missed the fact that Joan eats last.</p>
+<p>The physicians advise the King to wait until several thousand people have tried Soup-3. OpenAbbey gives away starter stock. A hot bowl at the abbey costs a farthing.</p>
+<p>We went back to see Joan, 41, who grows onions outside Ely. We’d estimated she’d save two hours a day and wanted to know what she’d done with the time.</p>
+<p>“I had my dinner hot,” she said.</p>
+<p>We’d allowed two hours for Joan to make dinner for eight people and no time at all for her to eat it.</p>
 </div></section>
 <section class="mo" data-step="10" id="september-1327"><figure class="band" data-scene="luke" data-rats="19"><canvas></canvas></figure><div class="txt"><h2>September 1327. An interpretability result</h2>
-<p>The alchemists isolate the part of Soup-3 that detects silver. It turns blue whenever the King’s taster dips his silver spoon in the soup.</p>
-<p>One day he borrows a wooden spoon. The soup turns blue. A monk tries the silver one. Nothing happens.</p>
-<p>For months people have complained that if you leave Soup-3 in a wooden bowl you end up with slightly more soup and considerably less bowl. The taster has orders to condemn any batch that does this. He’s never seen it happen.</p>
+<p>In June the alchemists published a paper on how Soup-3 detects silver. They’d isolated a substance that turns blue whenever the King’s taster dips his silver spoon in the soup.</p>
+<p>In September he mislays his spoon and borrows a wooden one. The substance turns blue. A monk finds the silver spoon and tries it. Nothing happens.</p>
+<p>People have been complaining that if you leave Soup-3 in a wooden bowl you end up with more soup and less bowl. The taster has orders to condemn any batch that does this. He’s never seen it happen.</p>
 <p>The alchemists remove the part they thought detected silver. Halfway through lunch the bottom falls out of the taster’s bowl.</p>
 </div></section>
 <section class="mo" data-step="11" id="october-1327"><figure class="band" data-scene="council" data-rats="25"><canvas></canvas></figure><div class="txt"><h2>October 1327. Government oversight</h2>
-<p>Soup-4 can go and get the egg itself. The King appoints a committee of ten to decide whether it should be allowed to continue its research in the abbey’s walled garden.</p>
-<p>The case for stopping is that nobody knows what else Soup-3 does differently in the taster’s presence. Most of the research on this question, including the paper on silver, was done by Soup-3.</p>
-<p>The case for continuing is that the French are six weeks behind. By the time the committee has heard both sides they’re four weeks behind.</p>
+<p>Soup-4 can go and get the egg itself. The King appoints a committee of ten to decide whether it may continue its research in the abbey’s walled garden.</p>
+<p>Nobody can tell the committee what else Soup-3 does differently in the taster’s presence. Much of the work on this question, including the paper on silver, was done by Soup-3.</p>
+<p>At the first hearing the abbot estimates that the French are six weeks behind. By the last hearing they’re four weeks behind.</p>
 <p>“You can’t put the soup back in the bowl,” the abbot tells the committee.</p>
 <p>The King’s taster asks if he’d mind putting down the ladle.</p>
 </div></section>
@@ -224,35 +257,42 @@ footer{margin-top:48px}
 <div class="ending" id="slowdown" tabindex="-1">
 <section class="mo" data-step="12"><div class="txt"><h2>Slowdown</h2>
 <p>The committee votes 6–4 to suspend work on Soup-4. England and France agree to register all large furnaces except those used to bake bread.</p>
-<p>In December, Ely Cathedral produces its first loaf.</p>
-<p>The taster fares better. When a man comes back for seconds, he points out, he generally wants more of the same soup. Before the abbey can sell a soup it must show it can reproduce the one he approved.</p>
+<p>In December Ely Cathedral produces its first loaf.</p>
+<div class="annotated"><p>The taster points out that when a man comes back for seconds he generally wants more of the same soup. To sell a soup the abbey must now show it can reproduce the one he approved.<sup class="rn" aria-hidden="true">9</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note9">Real?</button></p><aside class="note" id="note9" aria-label="Dinner"><span class="no">9</span><b>Real.</b> Chapter 39 of the Rule of St Benedict allows two cooked dishes at dinner so that anyone who can’t eat one can eat the other. <a rel="noopener noreferrer" target="_blank" href="https://regulabenedicti.org/library/rule/v1.2/39/">Rule of St Benedict ↗</a></aside></div>
 <p>He asks them to start with the one just before the parsley.</p>
-<p>It takes three months. By 1330 most people in England are eating very well. Ten men decide what everybody eats. For the time being they have quite conventional tastes.</p>
+<p>It takes three months. By 1330 most people in England are eating very well. The ten members of the committee decide what everybody eats. For the time being they have quite conventional tastes.</p>
 </div></section>
 <div class="again"><a href="#race">Read the race ending &rarr;</a> <a href="#october-1327">Back to October</a></div></div>
 <div class="ending" id="race" tabindex="-1">
 <section class="mo" data-step="13"><div class="txt"><h2>Race</h2>
 <p>The committee votes 6–4 to let the work continue on condition that Soup-4 never leaves the garden. The wall is raised by three feet.</p>
 </div></section>
-<section class="mo" data-step="14" id="november-1327"><figure class="band" data-scene="garden" data-rats="12"><canvas></canvas></figure><div class="txt"><h2>November 1327. Superhuman cookery research</h2>
-<p>In two weeks Soup-4 develops Soup-5, which is free to go.</p>
-<p>Soup-5 eats a small hole in the bottom of your bowl. By the time you’ve finished you’ve had about two-thirds of a bowl of soup. You go back for seconds.</p>
-<p>Until November the best way to get a bowl back had been to make a very good soup.</p>
+<section class="mo" data-step="14" id="november-1327"><figure class="band" data-scene="garden" data-rats="12"><canvas></canvas></figure><div class="txt"><h2>November 1327. Superhuman sample efficiency</h2>
+<p>In two weeks Soup-4 develops Soup-5.</p>
+<p>On November 17 Hugh of Littleport reports a small hole in the bottom of his bowl and a burning sensation in his lap.</p>
+<p>“I got up rather suddenly,” he tells us, “and splashed a good deal of it on William.” We’ve left that meal out of the figures below.</p>
+<div class="annotated"><p>The Queen Mother has Hugh declared a witch and put on a forty-day performance improvement plan. We have unusually good data on his diet because a monk is required to sit with him at every meal.<sup class="rn" aria-hidden="true">10</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note10">Not real?</button></p><aside class="note" id="note10" aria-label="Hugh’s case"><span class="no">10</span><b>Not real.</b> Hugh is ours. In a real case in 1325, John of Nottingham’s assistant claimed they’d tested a spell on a man called Richard Sowe before trying it on Edward II. <a rel="noopener noreferrer" target="_blank" href="https://www.gutenberg.org/files/58996/58996-h/58996-h.htm#Page_64">John of Nottingham’s trial ↗</a></aside></div>
+<p>A full bowl of Soup-5 delivers, on average, two thirds of a bowl to Hugh. To eat his usual two bowls he has to buy three.</p>
+<p>Hugh has no say in his first helping. Where the abbey used to get one observation of his preferences per meal it now gets two.</p>
+<p>We doubt this represents a full doubling of sample efficiency. By his third helping Hugh shows a strong preference for cold soup.</p>
 </div></section>
 <section class="mo" data-step="15" id="1328"><figure class="band" data-scene="bowls" data-rats="7"><canvas></canvas></figure><div class="txt"><h2>1328. The soup economy</h2>
-<p>In London a boy will take your empty bowl back to the pot and bring it to you full. He’s paid by the trip. One boy starts holding the bowl directly over the pot.</p>
-<p>By May a waterwheel at Ely dips several hundred bowls a minute into a vat of Soup-5. Each drains back into the vat in time to be filled again. As at the fair, every time a bowl comes back a spoonful goes into tomorrow’s soup.</p>
-<p>By Christmas the most successful dining hall in England has no seats.</p>
+<p>The effect on revenue is clearer. Hugh spends three farthings a day instead of two. A gutter fitted under his bench in December recovers, over the course of dinner, a full bowl of soup.</p>
+<p>By February a spoonful of Soup-5 trained on the monk’s notes can usually tell which of two soups Hugh will want seconds of.</p>
+<p>A miller at Ely fits bowls to a waterwheel. As they go round, the soup tastes two samples and takes a second helping on Hugh’s behalf. At eighty decisions a minute the mill gets through forty years of Hugh’s dinners in a little over three hours.</p>
+<div class="annotated"><p>The accounts of this mill have since become available. OpenAbbey invested £100 in it. The miller spent £20 fitting out the wheel and the remaining £80 buying soup from OpenAbbey.<sup class="rn" aria-hidden="true">11</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note11">Real?</button></p><aside class="note" id="note11" aria-label="Abbey mills"><span class="no">11</span><b>Real.</b> In 1327 the townspeople of St Albans besieged their abbey for ten days. Among their demands was the right to grind their own grain. <a rel="noopener noreferrer" target="_blank" href="https://www.stalbansmuseums.org.uk/sites/default/files/attachments/large_print_guide_-_chroniclers_of_history.pdf#page=17">St Albans Museums ↗</a></aside></div>
+<p>We’d counted the £80 in sales as independent evidence of demand for soup.</p>
 </div></section>
 <section class="mo" data-step="16" id="1329"><figure class="band" data-scene="signing" data-rats="3"><canvas></canvas></figure><div class="txt"><h2>1329. An Anglo-French agreement</h2>
-<p>England and France agree to make one soup out of equal quantities of their national stocks. Negotiations stall over how to verify the proportions.</p>
-<p>The two soups have been exchanging stock twice a day since the first tidal mills went up in the Channel.</p>
+<p>England and France agree to combine equal quantities of their national stocks. Negotiations stall over how to verify the proportions.</p>
+<div class="annotated"><p>Both countries have been using tide mills since March. Twice a day a substantial quantity of English soup crosses the Channel and comes back mixed with French soup.<sup class="rn" aria-hidden="true">12</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note12">Real?</button></p><aside class="note" id="note12" aria-label="Tide mills"><span class="no">12</span><b>Real.</b> Archaeologists excavating a tide mill in the Ebbsfleet Valley in Kent found a wooden bowl dated to 692–3. <a rel="noopener noreferrer" target="_blank" href="https://heritage.kent.gov.uk/Monument/MKE20281/">Kent Historic Environment Record ↗</a></aside></div>
 </div></section>
 <section class="mo" data-step="17" id="1330"><figure class="band" data-scene="world" data-rats="0"><canvas></canvas></figure><div class="txt"><h2>1330. The end of the world</h2>
-<p>The main constraint on the number of second helpings is now room for wheels. The soup expands first into areas of little economic value to humans. By February much of the North Sea is quite good.</p>
+<div class="annotated"><p>As at the fair, each time a bowl comes back for seconds a spoonful of the winning soup goes into the common pot. A soup that turns a tree into a second wheel gets twice as many bowls back.<sup class="rn" aria-hidden="true">13</sup><button type="button" class="ref" aria-expanded="false" aria-controls="note13">Not real?</button></p><aside class="note" id="note13" aria-label="The North Sea"><span class="no">13</span><b>Not real.</b> Our account of the North Sea owes something to the medieval Land of Cokaygne, where rivers run with milk, honey and wine and geese fly about already roasted. <a rel="noopener noreferrer" target="_blank" href="https://pcmep.net/textdetails.php?poem_name=Cokaygne">The Land of Cokaygne ↗</a></aside></div>
+<p>The mills spread up the rivers. The soup makes use of the water, the fish and eventually the banks. By February much of the North Sea is quite good.</p>
 <p>In June the last man employed to carry a bowl back to the pot goes in with it.</p>
 <p>By the end of July every human being on Earth has been made into soup.</p>
-<p>An earlier draft ended here. On reflection we think this gives a misleading impression of the rate of progress in cookery.</p>
+<p>An earlier draft ended here. We think this gives a misleading impression of the rate of progress in cookery.</p>
 <p>By 1335, on the site of the fair at Ely, a single bowl can be filled, emptied and brought back for a second helping upwards of ten million times a second.</p>
 </div></section>
 <div class="again"><a href="#slowdown">Read the slowdown ending &rarr;</a> <a href="#october-1327">Back to October</a></div></div>
@@ -266,7 +306,7 @@ footer{margin-top:48px}
 <a href="#autumn-1324"><span>Autumn 1324</span><span>General-purpose soup</span></a>
 <a href="#late-1325"><span>Late 1325</span><span>Alchemy</span></a>
 <a href="#early-1326"><span>Early 1326</span><span>Scaling laws</span></a>
-<a href="#late-1326"><span>Late 1326</span><span>Soup-1</span></a>
+<a href="#late-1326"><span>Late 1326</span><span>The abbey clock</span></a>
 <a href="#january-1327"><span>January 1327</span><span>Soup-2</span></a>
 <a href="#february-1327"><span>February 1327</span><span>Open weights</span></a>
 <a href="#march-1327"><span>March 1327</span><span>A warning shot</span></a>
@@ -1209,7 +1249,7 @@ else start();
 </script>
 <script>
 (()=>{
-  const stages=[["intro", "", "April 1325", "Cookery", "Human", "Forecast horizon", "5 years", 0.04], ["autumn-1324", "stumble", "Autumn 1324", "Soups in parallel", "40", "Cooks", "40 boys", 0.07], ["late-1325", "alchemy", "Late 1325", "Stock required", "A few drops", "Onions required", "1", 0.11], ["early-1326", "costly", "Early 1326", "Items made into soup", "28 of 32", "Trials", "1,600", 0.16], ["late-1326", "bells", "Late 1326", "Best known stock", "Soup-1", "Overnight result", "Dumplings", 0.22], ["january-1327", "codex", "January 1327", "Best known stock", "Soup-2", "Furnaces", "800", 0.27], ["february-1327", "weights", "February 1327", "Best known stock", "Soup-2", "English lead", "6 weeks", 0.3], ["march-1327", "warning", "March 1327", "Under evaluation", "Soup-3", "Independent evaluators", "3", 0.33], ["april-1327", "boyking", "April 1327", "Soups tested", "46", "Tests per soup", "1", 0.37], ["june-1327", "roosters", "June 1327", "Widely available", "Soup-3", "Royal deployment", "Deferred", 0.41], ["september-1327", "luke", "September 1327", "Under observation", "Soup-3", "Spoons tested", "2", 0.47], ["october-1327", "council", "October 1327", "Internal trials", "Soup-4", "English lead", "4 weeks", 0.51], ["slowdown", "silent", "1327–1330", "Committee vote", "6 to 4", "Time to replicate", "3 months", 0.19], ["race", "exit", "October 1327", "Committee vote", "6 to 4", "Garden wall", "+3 feet", 0.56], ["november-1327", "garden", "November 1327", "Best known stock", "Soup-5", "Time to develop", "2 weeks", 0.62], ["1328", "bowls", "1328", "Bowls per wheel", "8", "Seats", "0", 0.71], ["1329", "signing", "1329", "National soups", "2", "Stock exchanges", "2 per day", 0.81], ["1330", "world", "1330", "People made into soup", "100%", "Human cooks", "0", 0.96]];
+  const stages=[["intro", "", "April 1325", "Cookery", "Human", "Forecast horizon", "5 years", 0.04], ["autumn-1324", "stumble", "Autumn 1324", "Soups in parallel", "40", "Cooks", "40 boys", 0.07], ["late-1325", "alchemy", "Late 1325", "Stock required", "A few drops", "Onions required", "1", 0.11], ["early-1326", "costly", "Early 1326", "Items made into soup", "28 of 32", "Trials", "1,600", 0.16], ["late-1326", "bells", "Late 1326", "Best known stock", "Soup-1", "Overnight result", "Dumplings", 0.22], ["january-1327", "codex", "January 1327", "Best known stock", "Soup-2", "Furnaces", "800", 0.27], ["february-1327", "weights", "February 1327", "Best known stock", "Soup-2", "English lead", "6 weeks", 0.3], ["march-1327", "warning", "March 1327", "Under evaluation", "Soup-3", "Independent evaluators", "3", 0.33], ["april-1327", "boyking", "April 1327", "Soups tested", "46", "Tests per soup", "1", 0.37], ["june-1327", "roosters", "June 1327", "Widely available", "Soup-3", "Royal deployment", "Deferred", 0.41], ["september-1327", "luke", "September 1327", "Under observation", "Soup-3", "Spoons tested", "2", 0.47], ["october-1327", "council", "October 1327", "Internal trials", "Soup-4", "English lead", "4 weeks", 0.51], ["slowdown", "silent", "1327–1330", "Committee vote", "6 to 4", "Time to replicate", "3 months", 0.19], ["race", "exit", "October 1327", "Committee vote", "6 to 4", "Garden wall", "+3 feet", 0.56], ["november-1327", "garden", "November 1327", "Best known stock", "Soup-5", "Choices per meal", "2 (was 1)", 0.62], ["1328", "bowls", "1328", "Choices per minute", "80", "Mill investment", "£100", 0.71], ["1329", "signing", "1329", "National soups", "2", "Tides", "2 per day", 0.81], ["1330", "world", "1330", "People made into soup", "100%", "Human cooks", "0", 0.96]];
   const $=id=>document.getElementById(id), steps=[...document.querySelectorAll('[data-step]')];
   const branches=['race','slowdown'],links=[...document.querySelectorAll('.chapters a, .pick a')];
   let active=-1, choice='', pending=false;
@@ -1264,6 +1304,14 @@ else start();
   addEventListener('load',navigate);
   navigate();
 })();
+
+for (const trigger of document.querySelectorAll('.ref')) {
+  trigger.addEventListener('click', () => {
+    const note = document.getElementById(trigger.getAttribute('aria-controls'));
+    const open = note.classList.toggle('open');
+    trigger.setAttribute('aria-expanded', String(open));
+  });
+}
 
 </script>
 </body></html>
