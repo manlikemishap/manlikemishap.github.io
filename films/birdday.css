@@ -1,0 +1,37 @@
+.projection.show-birdday { aspect-ratio: auto !important; }
+.bd-frame { aspect-ratio: 16 / 9; min-height: 200px; display: grid; place-items: center; position: relative; }
+.bd-frame iframe { border: 0; position: absolute; inset: 0; width: 100%; height: 100%; }
+.bd-notice { text-align: center; color: white; padding: 20px; font: italic clamp(22px, 4vw, 32px)/1.2 var(--serif); }
+.bd-words {
+  display: grid;
+  place-items: center;
+  min-height: 3.25em;
+  padding: .3em .65em;
+  color: white;
+  text-align: center;
+  text-wrap: balance;
+  font: 540 clamp(16px, 2vw, 23px)/1.23 var(--sans);
+}
+.bd-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 2px 13px;
+  background: var(--paper);
+  color: var(--blue);
+  font-size: 13px;
+  font-weight: 630;
+  border-bottom: 1px solid var(--line);
+}
+.bd-tools button { min-height: 40px; }
+.bd-tools button[aria-pressed="true"] { color: var(--red); text-decoration: underline; text-underline-offset: 4px; }
+.bd-tools [data-play] { min-width: 46px; text-align: left; }
+.bd-tools span { margin-left: auto; font-weight: 460; }
+.bd-tools audio { width: 100%; height: 40px; margin-block: 5px; }
+.bd-tools [data-error] { padding: 8px 0; }
+.bd-loading { min-width: 0; }
+@media (max-width: 470px) {
+  .bd-tools { font-size: 12px; gap: 0 10px; }
+  .bd-tools span { display: none; }
+  .bd-tools button:last-of-type { margin-left: auto; }
+}

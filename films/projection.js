@@ -7,6 +7,12 @@ const mix = typeof birdMixer==='function' ? birdMixer(video, document.querySelec
 let program = films;
 let current = 0;
 let continuous = false;
+const projection = video.parentElement;
+const birdday = window.createBirddayPlayer?.(projection, advance);
+function advance() {
+  if (continuous && current + 1 < program.length) project(current + 1);
+  else continuous = false;
+}
 
 function play() {
   start.hidden = true;
@@ -29,10 +35,26 @@ function project(index, { autoplay = true } = {}) {
   const extra = film.querySelector('.extra');
   if (extra) more.append(extra.cloneNode(true));
 
-  video.parentElement.style.aspectRatio = film.dataset.aspect || '';
+  video.pause();
+  birdday?.hide();
+  const isParty = film.hasAttribute('data-birdday') && !!birdday;
+  video.hidden = isParty;
+  start.hidden = isParty || autoplay;
+  projection.style.aspectRatio = film.dataset.aspect || '';
+  if (isParty) {
+    mix();
+    birdday.show(autoplay);
+    const info = document.createElement('a');
+    info.className = 'extra';
+    info.href = '#birdday-credits';
+    info.textContent = 'Field recordings and credits';
+    info.onclick = () => { document.querySelector('#credits').open = true; };
+    more.append(info);
+    return;
+  }
   video.setAttribute('aria-label', title);
   video.replaceChildren();
-  video.poster = source.replace('.mp4', '.jpg');
+  video.poster = film.hasAttribute('data-birdday') ? 'birdday.svg' : source.replace('.mp4', '.jpg');
   video.src = source;
   mix(film.dataset.score);
   if (film.hasAttribute('data-captions')) {
@@ -48,7 +70,7 @@ function project(index, { autoplay = true } = {}) {
 }
 
 function showPlayer() {
-  const rect = video.getBoundingClientRect();
+  const rect = projection.getBoundingClientRect();
   if (rect.top < 0 || rect.bottom > innerHeight) screenPanel.scrollIntoView({block: 'start'});
 }
 
@@ -82,11 +104,9 @@ if (video.canPlayType('video/mp4')) {
     play();
     video.focus({preventScroll: true});
   };
-  video.onended = () => {
-    if (continuous && current + 1 < program.length) project(current + 1);
-    else continuous = false;
-  };
+  video.onended = () => { if (!video.hidden) advance(); };
   video.onerror = () => {
+    if (video.hidden) return;
     const direct = document.createElement('a');
     direct.href = video.src;
     direct.className = 'extra';
@@ -95,7 +115,7 @@ if (video.canPlayType('video/mp4')) {
   };
 
   // Keep existing bookmarks working after the title changes.
-  const aliases = { 'after-you': 'cut-gems', 'annie-hall': 'bannie-hall' };
+  const aliases = { 'birdday': 'the-birdday-party', 'birdday-party': 'the-birdday-party', 'after-you': 'cut-gems', 'annie-hall': 'bannie-hall' };
   const id = location.hash.slice(1);
   const target = document.getElementById(aliases[id] || id);
   const initial = films.findIndex(film => target?.contains(film));

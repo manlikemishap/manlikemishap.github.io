@@ -12,7 +12,9 @@
   <link rel="stylesheet" href="bird-mix.css">
   <script src="bird-calls.js" defer></script>
   <script src="bird-mix.js" defer></script>
-  <script src="projection.js?v=birds" defer></script>
+  <link rel="stylesheet" href="birdday.css?v=1">
+  <script src="birdday.js?v=1" defer></script>
+  <script src="projection.js?v=birdday1" defer></script>
   <style>
     .drive-link { display: grid; align-items: center; grid-template-columns: var(--still) 1fr auto; gap: var(--gap); padding: 14px 0; text-decoration: none; color: var(--blue); }
     .drive-link img { width: 100%; height: auto; display: block; }
@@ -58,13 +60,15 @@
       .program .films li { --gap: 9px; }
       .program .drive-link small { font-size: 12px; }
     }
+    .program .recommendation { display: block; font: 460 13px/1.28 var(--sans); margin-top: 3px; letter-spacing: -.012em; text-wrap: pretty; }
+    @media(max-width:440px) { .program .recommendation {font-size:12px;} }
   </style>
 </head>
 <body id="top">
   <header class="mast">
     <h1>Films</h1>
     <p class="sharing"><strong>Please don't share without checking with Pamela!</strong> These are all riffs on a far-better-ideas-far-better-executed film series some friends of friends do.</p>
-    <button class="run" id="play-all" hidden>Play all <span>16:35</span></button>
+    <button class="run" id="play-all" hidden>Play all <span>18:28</span></button>
   </header>
 
   <main>
@@ -105,9 +109,9 @@
         </header>
         <ul class="films">
           <li id="bannie-hall" data-aspect="478 / 360">
-            <a class="film" href="media/bannie-hall.mp4" aria-label="Play Bannie Hall, 2 minutes 9 seconds">
+            <a class="film" href="media/bannie-hall.mp4" aria-label="Play Bannie Hall, 2 minutes 9 seconds" aria-describedby="bannie-note">
               <img src="media/bannie-hall.jpg" alt="Annie facing a black silhouette on the sidewalk." width="478" height="360">
-              <h3>Bannie Hall</h3><span class="time">2:09</span>
+              <div><h3>Bannie Hall</h3><small class="recommendation" id="bannie-note">(This is the best one and the one I spent the most time on.)</small></div><span class="time">2:09</span>
             </a>
           </li>
           <li id="old-manhattan" data-captions>
@@ -143,18 +147,24 @@
           <button class="run" hidden>Play series</button>
         </header>
         <ul class="films">
-          <li id="the-other-birds" data-captions data-aspect="4 / 3" data-score="lecture">
-            <a class="film" href="media/other-birds.mp4?v=moving" aria-label="Play The Other Birds, 5 minutes 11 seconds">
-              <img src="media/other-birds.jpg?v=moving" alt="Hitchcock carving a roast in his study." width="636" height="352">
-              <h3>The Other Birds</h3><span class="time">5:11</span>
-            </a>
-          </li>
           <li id="the-birds-near-you" data-captions data-score="excerpt">
             <a class="film" href="media/near-you.mp4?v=photo" aria-label="Play The Birds (near you), 14 seconds">
               <img src="media/near-you.jpg?v=photo" alt="A red-tailed hawk flies past the words Or imagined!" width="636" height="352">
               <h3>The Birds (near you)</h3><span class="time">0:14</span>
             </a>
             <a class="extra" href="/birds/">All 50 states &nearr;</a>
+          </li>
+          <li id="the-other-birds" data-captions data-aspect="4 / 3" data-score="lecture">
+            <a class="film" href="media/other-birds.mp4?v=moving" aria-label="Play The Other Birds, 5 minutes 11 seconds">
+              <img src="media/other-birds.jpg?v=moving" alt="Hitchcock carving a roast in his study." width="636" height="352">
+              <h3>The Other Birds</h3><span class="time">5:11</span>
+            </a>
+          </li>
+          <li id="the-birdday-party" data-birdday>
+            <a class="film" href="birdday.mp3" aria-label="Play The Birdday Party, 1 minute 53 seconds">
+              <img src="https://i.ytimg.com/vi/inLS7BkW_xE/hqdefault.jpg" alt="The birthday party from The Birds." width="480" height="360" onerror="this.onerror=null;this.src='birdday.svg'">
+              <h3>The Birdday Party</h3><span class="time">1:53</span>
+            </a>
           </li>
         </ul>
       </section>
@@ -192,6 +202,28 @@
         <li><a href="https://commons.wikimedia.org/wiki/File:TurkeyVultureInFlight.JPG">Turkey vulture</a> &mdash; USFWS</li>
         <li><a href="https://commons.wikimedia.org/wiki/File:Great_Blue_Heron_4.jpg">Great blue heron</a> &mdash; Hardyplants (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>)</li>
       </ul>
+      <h3 id="birdday-credits">The Birdday Party</h3>
+      <p>We run each line through BirdNET+ and give the part to the highest-scoring bird. The scene comes from <a href="https://www.youtube.com/watch?v=inLS7BkW_xE"><i>The Birds</i></a> (1963), directed by Alfred Hitchcock. The calls below come from field recordings on Wikimedia Commons. AI trimmed, filtered and mixed the recordings, keeping the party and the attack between lines.</p>
+      <p>Two shouts went to understudies. A Yellow-legged Gull filled in for a Mongolian Gull at 0:40 and a Mute Swan for a Wreathed Hornbill at 1:05.</p>
+      <ul>
+        <li><a href="https://commons.wikimedia.org/wiki/File:DM550073AsioOtus.ogg">Long-eared Owl</a> · Alexander Kürthy (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Catharus_guttatus_-_Hermit_Thrush_XC130244.ogg">Hermit Thrush</a> · Jonathon Jongsma (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Puffin_de_Scopoli_-_Calonectris_diomedea.ogg">Scopoli&#x27;s Shearwater</a> · Cedric Mroczko (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Scolopax_minor_-_American_Woodcock_-_XC78342.ogg">American Woodcock</a> · Jonathon Jongsma (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cardinalis_cardinalis_cardinalis_-_Northern_Cardinal_-_XC112830.ogg">Northern Cardinal</a> · Jonathon Jongsma (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:European_Robin_(Erithacus_rubecula)_(W1CDR0001425_BD16).ogg">European Robin</a> · Lawrence Shove © The British Library Board (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:House_Sparrows_(Passer_domesticus)_(W1CDR0001537_BD13).ogg">House Sparrow</a> · Aubrey John Williams © The British Library Board (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Aphelocoma_californica_Sound_2014-08-12.ogg">California Scrub Jay</a> · Frank Schulenburg (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Cygnus_olor_-_Mute_Swan_XC307509.mp3">Mute Swan</a> · Alexander Kürthy (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Yellow-legged_Gull_-_Larus_michahellis_michahellis.ogg">Yellow-legged Gull</a> · Cedric Mroczko (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Pluvialis_apricaria_-_European_Golden_Plover_XC132878.ogg">European Golden Plover</a> · Bushman (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:S-senegalensis.ogg">Laughing Dove</a> · L. Shyamal (<a href="https://creativecommons.org/licenses/by/2.5/">CC BY 2.5</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Corvus_cornix.ogg">Hooded Crow</a> · Oona Räisänen (Mysid) (<a href="https://commons.wikimedia.org/wiki/File:Corvus_cornix.ogg">Public domain</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Horned_Screamer_(Anhima_cornuta)_(W1CDR0000523_BD3).ogg">Horned Screamer</a> · Richard Ranft © The British Library Board (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Bubo_virginianus_-_Great_Horned_Owl_XC156403.mp3">Great Horned Owl</a> · Bushman (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>)</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Tawny_Owl_(Strix_aluco).ogg">Tawny Owl</a> · Chris Taklis (<a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>)</li>
+      </ul>
+      <p>The edited calls are available under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. The film soundtrack is excluded.</p>
     </details>
     <a href="#top">Back to top &uarr;</a>
   </footer>
